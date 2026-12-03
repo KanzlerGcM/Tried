@@ -6,6 +6,7 @@
 <title>Atlas Vivo · Mapas geopolíticos animados, grátis</title>
 <meta name="description" content="Crie mapas geopolíticos animados no navegador, de graça: guerras, alianças (OTAN, BRICS), conflitos atuais ao vivo, mísseis, aulas prontas e vídeos para redes sociais. Animated geopolitical maps, free.">
 <meta name="keywords" content="mapa geopolítico, geopolítica, mapa animado, mapa de guerra, OTAN, BRICS, conflitos atuais, geopolitics map, animated map, war map, mapa geopolítico animado">
+<meta name="robots" content="noindex,nofollow"><!-- tirar no lançamento -->
 <link rel="canonical" href="https://triedadasd.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Atlas Vivo">
@@ -38,6 +39,7 @@
  --top:48px;--rail:48px;--insp:304px;--stat:26px;--tl:0px}
 :root[data-map=parch]{--lab:#3b2a19;--labsh:0 0 4px rgba(242,230,200,.95),0 0 2px rgba(242,230,200,.95);--cityc:#3b2a19;--bg:#e8ddc2}
 :root[data-map=polit]{--lab:#11161c;--labsh:-1.5px -1.5px 0 #fff,1.5px -1.5px 0 #fff,-1.5px 1.5px 0 #fff,1.5px 1.5px 0 #fff,0 0 4px #fff;--cityc:#1d2630;--bg:#0b1015}
+:root[data-map=topo],:root[data-map=carta]{--lab:#111;--labsh:-1.5px -1.5px 0 #fff,1.5px -1.5px 0 #fff,-1.5px 1.5px 0 #fff,1.5px 1.5px 0 #fff,0 0 4px #fff;--cityc:#111;--bg:#0b1016}
 :root[data-map=phys]{--lab:#1a1a1a;--labsh:-1.5px -1.5px 0 #fff,1.5px -1.5px 0 #fff,-1.5px 1.5px 0 #fff,1.5px 1.5px 0 #fff,0 0 4px #fff;--cityc:#222;--bg:#0a1118}
 :root[data-map=sat]{--lab:#ffffff;--labsh:-1.5px -1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px 1.5px 0 #000,0 0 8px #000;--cityc:#fff;--bg:#000}
 :root[data-map=mil]{--lab:#efe6bd;--labsh:0 0 4px rgba(0,0,0,.95),0 0 2px #000;--cityc:#e6e0bf;--bg:#0b0e0a}
@@ -366,6 +368,18 @@ body:not(.story) #secEv{display:none}
 body.embed .top,body.embed .rail,body.embed .insp,body.embed .stat,body.embed .tl,body.embed .scn,body.embed .mc,body.embed .phint{display:none!important}
 body.embed .embbadge{display:block;position:fixed;right:12px;top:12px;z-index:40;background:rgba(10,12,15,.8);color:#fff;font:600 12px Inter;padding:6px 10px;border-radius:8px;text-decoration:none;border:1px solid rgba(255,255,255,.15);cursor:pointer}
 @media (max-width:700px){#shareBtn span{display:none}}
+
+.uaff{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;margin-bottom:6px}.uaff button,.lsty button{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--ui2);color:var(--ink);border-radius:7px;padding:6px 7px;font:500 12px Inter;cursor:pointer;text-align:left}
+.uaff i,.lsty i{width:12px;height:12px;border-radius:2px;border:1px solid rgba(0,0,0,.5);flex:0 0 12px}.uaff button[aria-pressed=true],.lsty button[aria-pressed=true],.utys button[aria-pressed=true]{border-color:var(--acc);background:var(--accbg)}
+.utys{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;margin-bottom:6px}.utys button{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--ui2);color:var(--ink);border-radius:7px;padding:3px 6px;font:500 11.5px Inter;cursor:pointer;text-align:left;min-width:0}.utys button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.utys svg{flex:0 0 34px}
+.lsty{display:grid;grid-template-columns:1fr;gap:3px}
+.intel{position:fixed;left:calc(var(--rail,56px) + 14px);bottom:calc(var(--stat,24px) + var(--tl,0px) + 14px);z-index:12;width:340px;max-width:calc(100vw - 90px);background:rgba(14,16,20,.94);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;color:#e8edf1;font:13px Inter;box-shadow:0 16px 50px rgba(0,0,0,.5);display:none}.intel.on{display:block}
+.intel .x{position:absolute;right:8px;top:6px;border:0;background:none;color:#9aa4ad;font-size:18px;cursor:pointer}.ihd{display:flex;flex-direction:column;gap:2px;margin-bottom:8px;padding-right:20px}.ihd b{font:700 14px Inter}.ihd small{color:#9aa4ad}
+.igr{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12.5px}.igr span{color:#9aa4ad}.igr b{font-weight:600}.igr select{background:#1c2026;color:#fff;border:1px solid #333;border-radius:4px;font-size:11.5px}
+.iwx{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.1);color:#c8d0d7}.wxn{display:flex;gap:10px;align-items:baseline;margin-bottom:6px}.wxn b{font:700 22px Inter;color:#fff}
+.wxd{display:flex;gap:6px;margin-top:8px}.wxd span{flex:1;background:rgba(255,255,255,.05);border-radius:6px;padding:5px 6px;font-size:11px;display:flex;flex-direction:column}.wxd small{color:#9aa4ad}
+.intel .src{display:block;color:#7d8790;font-size:10.5px;margin-top:8px}.prof{width:100%;height:120px;background:#1b2027;border-radius:6px;margin-bottom:8px;display:block}
+body.pres .intel{left:24px}
 .itabs{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:8px 10px;background:var(--ui);border-bottom:1px solid var(--line)}
 .itabs button{height:30px;border:0;border-radius:7px;background:none;color:var(--mute);font:600 12px Inter;cursor:pointer}.itabs button:hover{color:var(--ink);background:var(--ui2)}.itabs button[aria-pressed=true]{background:var(--accbg);color:var(--ink)}
 .insp [data-tab]{display:none}.insp[data-t=map] [data-tab=map],.insp[data-t=draw] [data-tab=draw],.insp[data-t=sel] [data-tab=sel],.insp[data-t=set] [data-tab=set]{display:block}
@@ -456,6 +470,10 @@ body.pres .ecoleg{left:24px;top:auto;bottom:80px}
   <button class="ib" data-tool="text" data-tip="Texto no mapa  T" aria-label="Texto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 6h14M12 6v13"/></svg><small>T</small></button>
   <button class="ib" data-tool="ring" data-tip="Raio de alcance (km)  R" aria-label="Raio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-dasharray="3 2.4"><circle cx="12" cy="12" r="8"/></svg><small>R</small></button>
   <button class="ib" data-tool="ruler" data-tip="Medir distância  M" aria-label="Régua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 15.5l12-12 5 5-12 12z"/><path d="M7 12l2 2M10 9l2 2M13 6l2 2"/></svg><small>M</small></button>
+  <button class="ib" data-tool="intel" data-tip="Inteligência do terreno  Q" aria-label="Inteligência do terreno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg><small>Q</small></button>
+  <button class="ib" data-tool="profile" data-tip="Perfil do terreno e linha de visada  O" aria-label="Perfil do terreno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 19l5-8 4 5 4-9 7 12z"/><path d="M2 8l20-2" stroke-dasharray="2 2"/></svg><small>O</small></button>
+  <button class="ib" data-tool="unit" data-tip="Unidade militar (símbolos OTAN)  U" aria-label="Unidade militar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12"/><path d="M3 6l18 12M3 18L21 6"/></svg><small>U</small></button>
+  <button class="ib" data-tool="line" data-tip="Linhas de frente, defesas e zonas  F" aria-label="Linhas e zonas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 16c4-6 8 2 12-4 2-3 4-3 6-3"/><path d="M6 12.5l1 2.5M10 13l-.5 2.6M14 11l1.5 2"/></svg><small>F</small></button>
   <button class="ib" data-tool="missile" data-tip="Simular lançamento de míssil  X" aria-label="Míssil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20c3-9 9-14 18-16"/><path d="M17 3.2l4 .8-1.2 3.9"/><circle cx="3.5" cy="19.5" r="1.4" fill="currentColor"/></svg><small>X</small></button>
   <button class="ib" data-tool="icon" data-tip="Ícone no mapa  I" aria-label="Ícone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/></svg><small>I</small></button>
   <span class="sep"></span>
@@ -480,6 +498,17 @@ body.pres .ecoleg{left:24px;top:auto;bottom:80px}
     <div id="confList" class="cfl" hidden></div>
   </details>
   <section class="sec" data-tab="sel"><h3>Seleção <button class="mini" id="selClear">Limpar</button></h3><div id="selBox"></div></section>
+  <details class="sec" id="milSec" data-tab="draw" open><summary><h3>Unidades militares</h3></summary>
+    <div class="uaff" id="uAff"></div>
+    <div class="utys" id="uTypes"></div>
+    <div class="row"><small>Escalão</small><select id="uEch" class="txt"></select></div>
+    <div class="row"><small>Nome</small><input id="uLab" class="txt" placeholder="ex.: 3ª Div. Blindada"></div>
+    <p class="help">Clique no mapa para posicionar (U). Para mover, use a Mão (H) e arraste o símbolo.</p>
+  </details>
+  <details class="sec" id="lineSec" data-tab="draw" open><summary><h3>Linhas e zonas</h3></summary>
+    <div class="lsty" id="lStyles"></div>
+    <p class="help">Desenhe arrastando no mapa (F).</p>
+  </details>
   <details class="sec" id="annSec" data-tab="draw" open><summary><h3>Anotações</h3></summary>
     <p class="help" style="margin-top:0">Na barra da esquerda: <b>Seta (A)</b>, <b>Texto (T)</b>, <b>Raio (R)</b>, <b>Régua (M)</b>, <b>Míssil (X)</b> e <b>Ícone (I)</b>.</p>
     <div class="row"><small>Cor</small><div class="sw mini" id="annCols"></div></div>
@@ -561,6 +590,7 @@ body.pres .ecoleg{left:24px;top:auto;bottom:80px}
 <datalist id="tkinds"><option>Tratado</option><option>Acordo</option><option>Cessar-fogo</option><option>Armistício</option><option>Tratado de paz</option><option>Pacto</option></datalist>
 <input id="annTxt" class="anntxt" hidden placeholder="Texto…">
 <div class="ecoleg" id="ecoLeg" hidden></div>
+<div class="intel" id="intel"><button class="x" id="intelX" aria-label="Fechar">×</button><div id="intelB"></div></div>
 <div class="attr" id="attr" hidden></div>
 <div class="welcome" id="welcome"><div class="wb">
   <div class="wlogo"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.6 3 15.4 0 18M12 3c-3 2.6-3 15.4 0 18"/></svg><b>Atlas Vivo</b></div>
@@ -652,6 +682,8 @@ const STY={
  polit:{name:'Político',bg:'#0b1015',deep:'#4f8db8',shallow:'#9fcbe5',grat:'#ffffff',gratK:.14,land:'#efe9dc',rim:'#000000',maj:'#3c4148',majA:.85,min:'#7d838c',glow:'#ff3b5c',glowK:1.3,selFill:.5,spec:'#ffffff',atmo:'#6fb8f2',atmoK:.55,shade:.42,bloom:.3,stars:.7,polit:1,tex:.35,minK:1.1},
  light:{name:'Claro',bg:'#dde5ea',deep:'#93c7de',shallow:'#b4dbea',grat:'#ffffff',gratK:.3,land:'#f2efe9',rim:'#000000',maj:'#8a8a8a',majA:.95,min:'#c7c1b6',glow:'#1a73e8',glowK:1.1,selFill:.45,spec:'#000000',atmo:'#000000',atmoK:0,shade:.16,bloom:.12,stars:0,polit:0,tex:.12,minK:1.5},
  phys:{name:'Físico',bg:'#0a1118',deep:'#1d4f7a',shallow:'#5f9cc6',grat:'#ffffff',gratK:.07,land:'#9a9a7a',rim:'#bcd8ec',maj:'#3a2f25',majA:.7,min:'#3a2f25',glow:'#ff5a3c',glowK:1.6,selFill:.45,spec:'#ffffff',atmo:'#8fc0e8',atmoK:.8,shade:.7,bloom:.2,stars:.5,polit:0,tex:0,minK:.35,hyp:1},
+ topo:{name:'Topográfico',bg:'#0b1016',deep:'#1d3f66',shallow:'#7fb2d6',grat:'#3a2a1a',gratK:.12,land:'#8a9a6a',rim:'#bcd8ec',maj:'#1a1208',majA:.85,min:'#2a1e10',glow:'#ff3b30',glowK:1.6,selFill:.45,spec:'#ffffff',atmo:'#8fc0e8',atmoK:.7,shade:.7,bloom:.1,stars:.4,polit:0,tex:0,minK:.55,hyp:1},
+ carta:{name:'Carta militar',bg:'#0b1016',deep:'#9cc4de',shallow:'#b8d6ea',grat:'#333',gratK:.1,land:'#e8e4d4',rim:'#bcd8ec',maj:'#111',majA:.85,min:'#333',glow:'#ff3b30',glowK:1.4,selFill:.4,spec:'#ffffff',atmo:'#8fc0e8',atmoK:.6,shade:.4,bloom:.1,stars:.3,polit:0,tex:0,minK:.5},
  sat:{name:'Satélite',bg:'#000000',deep:'#03101c',shallow:'#0a2a44',grat:'#ffffff',gratK:.06,land:'#3a4a2a',rim:'#5aa0d0',maj:'#ffffff',majA:.75,min:'#ffffff',glow:'#ffd34d',glowK:2.2,selFill:.55,spec:'#9fd0ff',atmo:'#4aa8e8',atmoK:1,shade:.75,bloom:.35,stars:.8,polit:0,tex:0,minK:.45,sat:1},
  mil:{name:'Militar',bg:'#0b0e0a',deep:'#17211b',shallow:'#22322a',grat:'#a8b890',gratK:.32,land:'#4b5236',rim:'#000000',maj:'#e2dbb0',majA:.92,min:'#a5a37c',glow:'#ffcf3a',glowK:1.6,selFill:.6,spec:'#000000',atmo:'#000000',atmoK:0,shade:.5,bloom:.22,stars:0,polit:0,tex:.85,minK:1.25,gridL:.55,gratS:5,river:'#5d7f8c'},
  parch:{name:'Pergaminho',bg:'#e8ddc2',deep:'#a9b9ae',shallow:'#cfd2bb',grat:'#7c6a4c',gratK:.18,land:'#f1e3c0',rim:'#000000',maj:'#5a3d22',majA:.8,min:'#9a7a55',glow:'#b3261e',glowK:1.0,selFill:.75,spec:'#000000',atmo:'#000000',atmoK:0,shade:.32,bloom:.18,stars:0,polit:0,tex:.6,minK:1.3}
@@ -871,7 +903,7 @@ function computeDefColors(){
 function setDef(ids){for(const id of ids){const c=countries[regions[id-1].c];if(!c.def)c.def=DEFPAL[c.i%DEFPAL.length];const h=parseInt(c.def.slice(1),16);defData[id*4]=h>>16;defData[id*4+1]=(h>>8)&255;defData[id*4+2]=h&255;defData[id*4+3]=255}defTex.needsUpdate=true}
 
 /* ---------- relief, night lights, rivers, lakes ---------- */
-const RIVC={phys:'#2f78b8',sat:'#4a90c8',night:'#3d86a6',polit:'#5e9fd0',light:'#86bfdf',parch:'#7a8f88',mil:'#5d7f8c'};
+const RIVC={topo:'#1f5fa8',carta:'#2a6fb8',phys:'#2f78b8',sat:'#4a90c8',night:'#3d86a6',polit:'#5e9fd0',light:'#86bfdf',parch:'#7a8f88',mil:'#5d7f8c'};
 let WATER=null,showWater=true;
 async function texFrom(url){const b=await fetch(url).then(r=>{if(!r.ok)throw 0;return r.blob()});const bm=await createImageBitmap(b);const t=new THREE.Texture(bm);t.flipY=false;t.wrapS=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t}
 function loadTex(){texFrom('topo.png').then(t=>{U.uTopo.value=t;if($('tgRelief').checked)fadeU(U.uRelief,1)}).catch(()=>{$('tgRelief').disabled=true});texFrom('night.jpg').then(t=>{U.uNight.value=t}).catch(()=>{})}
@@ -1102,12 +1134,12 @@ $('tSheet').onclick=()=>document.body.classList.toggle('sheet');
 /* ---------- pointer & tools ---------- */
 const cv=renderer.domElement,tip=$('tip');
 let down=null,mouse=null,needPick=false,lassoPts=null,interacted=false,painting=null,prevTool=null;
-const HINTX={missile:'Arraste do ponto de lançamento até o alvo; escolha o tipo de míssil no painel',ring:'Arraste do centro até a borda; depois ajuste os km no painel',ruler:'Arraste entre dois pontos para medir a distância',arrow:'Arraste no mapa de onde a seta sai até onde ela chega',text:'Clique no mapa e escreva; Enter confirma',icon:'Clique no mapa para colocar o ícone escolhido no painel'};
+const HINTX={unit:'Clique no mapa para posicionar a unidade; arraste com a Mão (H) para mover',line:'Desenhe arrastando: linhas de frente, defesas, rotas e zonas',intel:'Clique em qualquer ponto: altitude, declive, terreno, MGRS, cidades e clima',profile:'Arraste entre dois pontos: perfil do relevo e linha de visada',missile:'Arraste do ponto de lançamento até o alvo; escolha o tipo de míssil no painel',ring:'Arraste do centro até a borda; depois ajuste os km no painel',ruler:'Arraste entre dois pontos para medir a distância',arrow:'Arraste no mapa de onde a seta sai até onde ela chega',text:'Clique no mapa e escreva; Enter confirma',icon:'Clique no mapa para colocar o ícone escolhido no painel'};
 const HINT={hand:'Arraste para mover o mapa · role para aproximar',select:'Clique seleciona · Shift soma · arraste para girar · Esc limpa',lasso:'Desenhe um laço em volta dos territórios',brush:'Arraste sobre os estados para pintar · segure Espaço para mover o mapa',fill:'Clique num país para pintá-lo inteiro',erase:'Arraste sobre os estados para apagar a cor'};
-const CURX={missile:'crosshair',ring:'crosshair',ruler:'crosshair',arrow:'crosshair',text:'text',icon:'copy'};
+const CURX={unit:'copy',line:'crosshair',intel:'help',profile:'crosshair',missile:'crosshair',ring:'crosshair',ruler:'crosshair',arrow:'crosshair',text:'text',icon:'copy'};
 const CUR={hand:'grab',select:'default',lasso:'crosshair',brush:'crosshair',fill:'cell',erase:'crosshair'};
 function setTool(t){tool=t;for(const b of document.querySelectorAll('[data-tool]'))b.setAttribute('aria-pressed',b.dataset.tool===t);
-  const free=t==='hand'||t==='select'||t==='fill'||t==='text'||t==='icon';controls.enableRotate=free&&view==='globe';controls.enablePan=free&&view==='flat';
+  const free=t==='hand'||t==='select'||t==='fill'||t==='text'||t==='icon'||t==='unit'||t==='intel';controls.enableRotate=free&&view==='globe';controls.enablePan=free&&view==='flat';
   cv.style.cursor=CUR[t]||CURX[t];$('stHint').textContent=HINT[t]||HINTX[t];if(HINTX[t]){setITab('draw');$('annSec').open=true}}
 for(const b of document.querySelectorAll('[data-tool]'))b.onclick=()=>setTool(b.dataset.tool);
 function stopAuto(){if(!interacted){interacted=true;controls.autoRotate=false}}
@@ -1115,7 +1147,9 @@ cv.addEventListener('pointerdown',e=>{
   down={x:e.clientX,y:e.clientY,t:performance.now()};stopAuto();
   if(e.button!==0)return;
   if(tool==='lasso'){lassoPts=[[e.clientX,e.clientY]];cv.setPointerCapture(e.pointerId)}
-  if(tool==='arrow'||tool==='ring'||tool==='ruler'||tool==='missile'){const g=geoAt(e.clientX,e.clientY);if(g){FX.annDrag={k:tool,a:g,b:null};cv.setPointerCapture(e.pointerId)}return}
+  if((tool==='hand'||tool==='select')){const h=hitAnn(e.clientX,e.clientY);if(h){FX.mv=h;controls.enabled=false;cv.setPointerCapture(e.pointerId);return}}
+  if(tool==='line'){const g=geoAt(e.clientX,e.clientY);if(g){FX.lineDrag={pts:[g],sc:[[e.clientX,e.clientY]]};cv.setPointerCapture(e.pointerId)}return}
+  if(tool==='arrow'||tool==='ring'||tool==='ruler'||tool==='missile'||tool==='profile'){const g=geoAt(e.clientX,e.clientY);if(g){FX.annDrag={k:tool,a:g,b:null};cv.setPointerCapture(e.pointerId)}return}
   if(tool==='brush'||tool==='erase'){pushUndo();painting=new Set();paintAt(e.clientX,e.clientY);cv.setPointerCapture(e.pointerId)}
 });
 cv.addEventListener('pointermove',e=>{
@@ -1123,11 +1157,16 @@ cv.addEventListener('pointermove',e=>{
   if(lassoPts){const l=lassoPts.at(-1);if(Math.hypot(e.clientX-l[0],e.clientY-l[1])>4)lassoPts.push([e.clientX,e.clientY]);$('lassoP').setAttribute('d','M'+lassoPts.join('L')+'Z')}
   if(painting)paintAt(e.clientX,e.clientY);
   if(FX.annDrag){const g=geoAt(e.clientX,e.clientY);if(g)FX.annDrag.b=g}
+  if(FX.mv){const g=geoAt(e.clientX,e.clientY);if(g){FX.mv.a=g;kick(2)}}
+  if(FX.lineDrag){const l=FX.lineDrag.sc.at(-1);if(Math.hypot(e.clientX-l[0],e.clientY-l[1])>5){const g=geoAt(e.clientX,e.clientY);if(g){FX.lineDrag.pts.push(g);FX.lineDrag.sc.push([e.clientX,e.clientY]);kick(2)}}}
   if(e.buttons&&!painting)tip.style.opacity=0;
 });
 cv.addEventListener('pointerleave',()=>{mouse=null;setHover([]);tip.style.opacity=0});
 cv.addEventListener('pointerup',e=>{
   if(lassoPts){finishLasso();lassoPts=null;$('lassoP').setAttribute('d','');return}
+  if(FX.mv){FX.mv=null;controls.enabled=true;renderAnnList();kick(3);down=null;return}
+  if(FX.lineDrag){const L=FX.lineDrag;FX.lineDrag=null;if(L.pts.length>2){const keep=simplify(L.sc.map((q,i)=>[q[0],q[1],i]),2.2).map(q=>L.pts[q[2]]);if(lStyle[0]==='z'&&keep.length<3){}else{ANN.push({k:'line',st:lStyle,pts:keep,c:LST[lStyle][1],s:annSize});renderAnnList()}}kick(5);down=null;return}
+  if(FX.annDrag&&FX.annDrag.k==='profile'){const d=FX.annDrag;FX.annDrag=null;if(d.b&&dist(d.a,d.b)>.0002)runProfile(d.a,d.b);kick(5);down=null;return}
   if(FX.annDrag){const d=FX.annDrag;FX.annDrag=null;if(d.b&&dist(d.a,d.b)>.004){const o={k:d.k,a:d.a,b:d.b,c:annCol,s:annSize};if(d.k==='missile'){o.mt=missType;o.t0=performance.now()+(($('missCam').checked&&view==='globe')?900:0)}if(d.k==='ring')o.km=Math.round(dist(d.a,d.b)*6371/50)*50||50;ANN.push(o);if(d.k==='missile')misSalvo(o);renderAnnList()}kick(5);down=null;return}
   if(painting){painting=null;if(activeNation!=null&&tool==='brush')ownDone();return}
   if(!down)return;const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y),dt=performance.now()-down.t;down=null;
@@ -1137,6 +1176,8 @@ cv.addEventListener('pointerup',e=>{
   if(QZ.on){if(id)qPick(id);return}
   if(CP.on&&id&&cpPick(id))return;
   if(tool==='hand')return;
+  if(tool==='intel'){const g=geoAt(e.clientX,e.clientY);if(g)runIntel(g,e.clientX,e.clientY);return}
+  if(tool==='unit'){const g=geoAt(e.clientX,e.clientY);if(!g)return;ANN.push({k:'unit',a:g,af:uAff,ty:uType,ec:uEch,t:$('uLab').value.trim(),s:annSize});renderAnnList();kick(5);return}
   if(tool==='text'||tool==='icon'){const g=geoAt(e.clientX,e.clientY);if(!g)return;if(tool==='icon'){ANN.push({k:'icon',a:g,i:annIcon,c:annCol,s:annSize});renderAnnList();kick(5)}else annTextAt(e.clientX,e.clientY,g);return}
   if(!id){if(tool==='select'&&!e.shiftKey)clearSel();return}
   const r=regions[id-1];lastAnchor={lon:r.lon,lat:r.lat};
@@ -1187,7 +1228,7 @@ addEventListener('keydown',e=>{
   if(mod&&k==='s'){e.preventDefault();saveProj();return}
   if(RUN.on)return;
   if(e.key==='Escape'){if($('ai').classList.contains('on')){closeAI();return}if(STORY.arm){STORY.arm=null;renderEditor()}else clearSel();return}
-  const map={h:'hand',v:'select',l:'lasso',b:'brush',g:'fill',e:'erase',a:'arrow',t:'text',i:'icon',r:'ring',m:'ruler',x:'missile'};
+  const map={h:'hand',v:'select',l:'lasso',b:'brush',g:'fill',e:'erase',a:'arrow',t:'text',i:'icon',r:'ring',m:'ruler',x:'missile',u:'unit',f:'line',q:'intel',o:'profile'};
   if(!mod&&map[k]){setTool(map[k]);return}
   if(e.code==='Space'&&!prevTool){e.preventDefault();prevTool=tool;setTool('hand');return}
   if(e.key==='Enter'&&selected().length){pushUndo();paintSel(activeColor)}
@@ -2313,7 +2354,9 @@ function thickArrow(pts,W,col,op=1){if(pts.length<2)return'';const L=[],R=[];
   const E=pts.at(-1),Pv=pts[Math.max(0,pts.length-3)],dx=E[0]-Pv[0],dy=E[1]-Pv[1],l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,hw=W*1.05,hl=W*1.35;
   const tip=[E[0]+ux*hl,E[1]+uy*hl],h1=[E[0]-uy*hw,E[1]+ux*hw],h2=[E[0]+uy*hw,E[1]-ux*hw];
   return `<path d="M${[...L,h1,tip,h2,...R.reverse()].map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join('L')}Z" fill="${col}" fill-opacity="${(.95*op).toFixed(2)}" stroke="#000" stroke-opacity="${(.55*op).toFixed(2)}" stroke-width="1.5" stroke-linejoin="round"/>`}
-function annHTML(a,sel){let h='';const z=Math.max(.6,Math.min(1.6,2.4/Math.max(.6,camera.position.distanceTo(controls.target))))*a.s;
+function annHTML(a,sel){let h='';const z=Math.max(.6,Math.min(1.6,2.4/Math.max(.6,camera.position.distanceTo(controls.target))))*(a.s||1);
+  if(a.k==='line')return lineHTML(a,z);
+  if(a.k==='unit'){const s=screenOf(a.a.lon,a.a.lat);return s.face<.05?'':unitSVG(a,s.x,s.y,Math.max(.75,Math.min(1.3,z)))}
   if(a.k==='missile')return missileHTML(a,z);
   if(a.k==='ring')return ringHTML(a,z);if(a.k==='ruler')return rulerHTML(a,z);
   if(a.k==='arrow'){const pts=arcPts(unit(a.a.lon,a.a.lat),unit(a.b.lon,a.b.lat),1,.03);h=thickArrow(pts,14*z,a.c)}
@@ -2388,9 +2431,60 @@ function misSalvo(o){const n=+$('missN').value||1,j=Math.max(.003,dist(o.a,o.b)*
 function misCam(o){if(view!=='globe')return;const A=unit(o.a.lon,o.a.lat),B=unit(o.b.lon,o.b.lat),M=slerpU(A,B,.5).normalize(),w=A.angleTo(B),T=B.clone().sub(A).normalize(),S=new THREE.Vector3().crossVectors(M,T).normalize();if(S.y<0)S.negate();const tg=M.clone().multiplyScalar(.8),dd=Math.min(4.2,.9+w*1.75),dir=M.clone().multiplyScalar(Math.cos(.38)).sub(S.multiplyScalar(Math.sin(.38))).normalize();moveCam(tg.clone().add(dir.multiplyScalar(dd)),tg,900,.15)}
 function fireAll(delay=0){const now=performance.now();let i=0;const f0=ANN.find(a=>a.k==='missile');if(f0&&!delay&&$('missCam').checked){misCam(f0);delay=900}for(const a of ANN)if(a.k==='missile')a.t0=now+delay+(i++)*350;kick(10)}
 setTimeout(()=>{$('missType').onchange=e=>{missType=e.target.value;setTool('missile')};$('fireAll').onclick=()=>fireAll()});
+
+/* ---------- military symbols (simplified NATO APP-6) ---------- */
+const AFF={f:['#80e0ff','Aliado'],h:['#ff8080','Inimigo'],n:['#aaffaa','Neutro'],u:['#ffff80','Desconhecido']};
+const UTY={inf:'Infantaria',arm:'Blindados',mech:'Infantaria mecanizada',art:'Artilharia',rec:'Reconhecimento',eng:'Engenharia',ad:'Defesa antiaérea',avn:'Aviação (helicópteros)',air:'Força aérea',hq:'Quartel-general',log:'Logística',sf:'Forças especiais',nav:'Força naval',mis:'Mísseis'};
+const ECH={'':'—',pel:'Pelotão',cia:'Companhia',btl:'Batalhão',rgt:'Regimento',bda:'Brigada',div:'Divisão',cpo:'Corpo de exército',ex:'Exército'};
+const ECHS={pel:'•••',cia:'I',btl:'II',rgt:'III',bda:'X',div:'XX',cpo:'XXX',ex:'XXXX'};
+let uAff='f',uType='inf',uEch='btl';
+function unitSVG(a,x,y,z){const s=(a.s||1)*z*1.1,w=34*s,h=22*s,col=AFF[a.af][0],k='#000',sw=1.6*s;let fr,ix=x-w/2,iy=y-h/2,iw=w,ih=h;
+  if(a.af==='h'){const r=h*0.82;fr=`<path d="M${x},${y-r}L${x+r},${y}L${x},${y+r}L${x-r},${y}Z" fill="${col}" stroke="${k}" stroke-width="${sw}"/>`;iw=r*1.2;ih=r*1.0;ix=x-iw/2;iy=y-ih/2}
+  else if(a.af==='n'){fr=`<rect x="${x-h/2*1.05}" y="${y-h/2*1.05}" width="${h*1.05}" height="${h*1.05}" fill="${col}" stroke="${k}" stroke-width="${sw}"/>`;iw=h*1.05;ih=h*1.05;ix=x-iw/2;iy=y-ih/2}
+  else if(a.af==='u'){const r=h*.62;fr=`<path d="M${x-r},${y-r*.25}a${r*.55},${r*.55} 0 0 1 ${r*.75},${-r*.75}a${r*.55},${r*.55} 0 0 1 ${r*.5},0a${r*.55},${r*.55} 0 0 1 ${r*.75},${r*.75}a${r*.55},${r*.55} 0 0 1 0,${r*.5}a${r*.55},${r*.55} 0 0 1 ${-r*.75},${r*.75}a${r*.55},${r*.55} 0 0 1 ${-r*.5},0a${r*.55},${r*.55} 0 0 1 ${-r*.75},${-r*.75}Z" fill="${col}" stroke="${k}" stroke-width="${sw}"/>`;iw=r*1.4;ih=r*1.2;ix=x-iw/2;iy=y-ih/2}
+  else fr=`<rect x="${ix}" y="${iy}" width="${w}" height="${h}" fill="${col}" stroke="${k}" stroke-width="${sw}"/>`;
+  const L=(x1,y1,x2,y2)=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${k}" stroke-width="${sw}"/>`;let ic='';const cx=ix+iw/2,cy=iy+ih/2;
+  const X=()=>L(ix,iy,ix+iw,iy+ih)+L(ix,iy+ih,ix+iw,iy),O=()=>`<ellipse cx="${cx}" cy="${cy}" rx="${iw*.32}" ry="${ih*.26}" fill="none" stroke="${k}" stroke-width="${sw}"/>`;
+  switch(a.ty){case'inf':ic=X();break;case'arm':ic=O();break;case'mech':ic=X()+O();break;case'art':ic=`<circle cx="${cx}" cy="${cy}" r="${ih*.16}" fill="${k}"/>`;break;case'rec':ic=L(ix,iy+ih,ix+iw,iy);break;
+    case'eng':ic=`<path d="M${cx-iw*.25},${cy+ih*.15}V${cy-ih*.15}H${cx+iw*.25}V${cy+ih*.15}M${cx},${cy-ih*.15}V${cy+ih*.1}" fill="none" stroke="${k}" stroke-width="${sw}"/>`;break;
+    case'ad':ic=`<path d="M${ix+iw*.15},${iy+ih}Q${cx},${iy+ih*.25} ${ix+iw*.85},${iy+ih}" fill="none" stroke="${k}" stroke-width="${sw}"/>`;break;
+    case'avn':ic=`<path d="M${cx-iw*.28},${cy-ih*.2}L${cx+iw*.28},${cy+ih*.2}V${cy-ih*.2}L${cx-iw*.28},${cy+ih*.2}Z" fill="none" stroke="${k}" stroke-width="${sw}"/>`;break;
+    case'air':ic=`<path d="M${cx-iw*.3},${cy}Q${cx-iw*.15},${cy-ih*.25} ${cx},${cy}Q${cx+iw*.15},${cy-ih*.25} ${cx+iw*.3},${cy}" fill="none" stroke="${k}" stroke-width="${sw}"/>`;break;
+    case'hq':ic=L(ix,iy+ih,ix,iy+ih+h*.9)+`<text x="${cx}" y="${cy+ih*.14}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="${ih*.42}" fill="${k}">QG</text>`;break;
+    case'log':ic=L(ix,iy+ih*.7,ix+iw,iy+ih*.7);break;
+    case'sf':ic=`<text x="${cx}" y="${cy+ih*.16}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="${ih*.46}" fill="${k}">FE</text>`;break;
+    case'nav':ic=`<path d="M${cx},${cy-ih*.3}V${cy+ih*.3}M${cx-iw*.18},${cy+ih*.1}Q${cx},${cy+ih*.4} ${cx+iw*.18},${cy+ih*.1}M${cx-iw*.1},${cy-ih*.12}H${cx+iw*.1}" fill="none" stroke="${k}" stroke-width="${sw}"/>`;break;
+    case'mis':ic=`<path d="M${cx},${cy-ih*.32}L${cx+iw*.08},${cy-ih*.1}V${cy+ih*.25}H${cx-iw*.08}V${cy-ih*.1}Z" fill="${k}"/>`;break}
+  const ech=ECHS[a.ec]?`<text x="${x}" y="${(a.af==='h'?y-h*.82:iy)-3*s}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="${9*s}" fill="#000" stroke="#fff" stroke-width="${2.4*s}" paint-order="stroke">${ECHS[a.ec]}</text>`:'';
+  const lab=a.t?`<text x="${(a.af==='h'?x+h*.9:ix+iw)+5*s}" y="${y+4*s}" font-family="Barlow Condensed,Inter,sans-serif" font-weight="700" font-size="${12.5*s}" fill="#fff" stroke="#000" stroke-width="${3*s}" paint-order="stroke">${esc(a.t)}</text>`:'';
+  return `<g>${fr}${ic}${ech}${lab}</g>`}
+/* lines and zones */
+const LST={front:['Linha de frente','#e0001b'],def:['Linha defensiva','#1f5fd6'],sup:['Rota de suprimento','#2e8b57'],adv:['Eixo de avanço','#ff6a00'],brd:['Fronteira / demarcação','#111111'],zc:['Zona sob controle inimigo','#e0001b'],zd:['Zona contestada','#ff9500'],zn:['Zona de exclusão aérea','#8a3ffc'],za:['Zona aliada','#1f5fd6']};
+let lStyle='front';
+function lineHTML(a,z){const pts=a.pts.map(q=>screenOf(q.lon,q.lat));if(pts.filter(q=>q.ok&&q.face>0).length<2)return'';const c=LST[a.st][1],area=a.st[0]==='z';
+  const d=pts.map((q,i)=>(i?'L':'M')+q.x.toFixed(1)+','+q.y.toFixed(1)).join('')+(area?'Z':'');
+  if(area){const pid='hz'+a.st;return `<defs><pattern id="${pid}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="${c}" stroke-width="3" stroke-opacity=".55"/></pattern></defs><path d="${d}" fill="url(#${pid})" stroke="${c}" stroke-width="${2.2*z}" stroke-dasharray="${a.st==='zd'?'8 5':'none'}" fill-opacity="1"/><path d="${d}" fill="${c}" fill-opacity=".08" stroke="none"/>`}
+  let h=`<path d="${d}" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="${(a.st==='front'||a.st==='def'?6:4.5)*z}" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${(a.st==='front'||a.st==='def'?3.4:2.4)*z}" stroke-linejoin="round" stroke-linecap="round" ${a.st==='sup'?`stroke-dasharray="${10*z} ${6*z}"`:a.st==='brd'?`stroke-dasharray="${12*z} ${4*z} ${2*z} ${4*z}"`:''}/>`;
+  if(a.st==='front'||a.st==='def'){let acc=0,step=16*z;for(let i=1;i<pts.length;i++){const p0=pts[i-1],p1=pts[i];if(!(p0.ok&&p1.ok&&p0.face>0&&p1.face>0))continue;const dx=p1.x-p0.x,dy=p1.y-p0.y,L=Math.hypot(dx,dy);if(!L)continue;const ux=dx/L,uy=dy/L,nx=-uy,ny=ux;let t=(step-acc%step)%step;
+    while(t<L){const x=p0.x+ux*t,y=p0.y+uy*t,s=5*z;h+=a.st==='front'?`<path d="M${(x-ux*s).toFixed(1)},${(y-uy*s).toFixed(1)}L${(x+nx*s*1.4).toFixed(1)},${(y+ny*s*1.4).toFixed(1)}L${(x+ux*s).toFixed(1)},${(y+uy*s).toFixed(1)}Z" fill="${c}"/>`:`<path d="M${(x-ux*s).toFixed(1)},${(y-uy*s).toFixed(1)}A${s},${s} 0 0 1 ${(x+ux*s).toFixed(1)},${(y+uy*s).toFixed(1)}" fill="${c}" transform="rotate(0)"/>`;t+=step}acc+=L}}
+  if(a.st==='sup'||a.st==='adv'){const e=pts.at(-1),q=pts[Math.max(0,pts.length-3)];if(e.ok&&q.ok){const dx=e.x-q.x,dy=e.y-q.y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,s=11*z;h+=`<path d="M${(e.x+ux*s).toFixed(1)},${(e.y+uy*s).toFixed(1)}L${(e.x-uy*s*.7).toFixed(1)},${(e.y+ux*s*.7).toFixed(1)}L${(e.x+uy*s*.7).toFixed(1)},${(e.y-ux*s*.7).toFixed(1)}Z" fill="${c}" stroke="#000" stroke-width="1"/>`}}
+  return h}
+function simplify(pts,eps){if(pts.length<3)return pts;let md=0,mi=0;const a=pts[0],b=pts.at(-1),L=Math.hypot(b[0]-a[0],b[1]-a[1])||1;for(let i=1;i<pts.length-1;i++){const d=Math.abs((b[0]-a[0])*(a[1]-pts[i][1])-(a[0]-pts[i][0])*(b[1]-a[1]))/L;if(d>md){md=d;mi=i}}
+  return md>eps?simplify(pts.slice(0,mi+1),eps).slice(0,-1).concat(simplify(pts.slice(mi),eps)):[a,b]}
+function hitAnn(x,y){for(let i=ANN.length-1;i>=0;i--){const a=ANN[i];if(!['unit','text','icon'].includes(a.k))continue;const s=screenOf(a.a.lon,a.a.lat);if(s.ok&&s.face>0&&Math.hypot(s.x-x,s.y-y)<(a.k==='text'?28:18))return a}return null}
+setTimeout(()=>{
+  $('uAff').innerHTML=Object.entries(AFF).map(([k,[c,n]])=>`<button data-af="${k}" aria-pressed="${k===uAff}"><i style="background:${c}"></i>${n}</button>`).join('');
+  $('uTypes').innerHTML=Object.entries(UTY).map(([k,n])=>`<button data-ty="${k}" aria-pressed="${k===uType}" title="${n}">${unitSVG({af:'f',ty:k,ec:'',s:.62},17,13,1).replace('<g>','<svg viewBox="0 0 34 28" width="34" height="28"><g>').replace(/<\/g>$/,'</g></svg>')}<span>${n}</span></button>`).join('');
+  $('uEch').innerHTML=Object.entries(ECH).map(([k,n])=>`<option value="${k}" ${k===uEch?'selected':''}>${n}</option>`).join('');
+  $('lStyles').innerHTML=Object.entries(LST).map(([k,[n,c]])=>`<button data-ls="${k}" aria-pressed="${k===lStyle}"><i style="background:${c}"></i>${n}</button>`).join('');
+  $('uAff').onclick=e=>{const b=e.target.closest('[data-af]');if(!b)return;uAff=b.dataset.af;for(const x of $('uAff').children)x.setAttribute('aria-pressed',x===b);setTool('unit')};
+  $('uTypes').onclick=e=>{const b=e.target.closest('[data-ty]');if(!b)return;uType=b.dataset.ty;for(const x of $('uTypes').children)x.setAttribute('aria-pressed',x===b);setTool('unit')};
+  $('uEch').onchange=e=>{uEch=e.target.value;setTool('unit')};
+  $('lStyles').onclick=e=>{const b=e.target.closest('[data-ls]');if(!b)return;lStyle=b.dataset.ls;for(const x of $('lStyles').children)x.setAttribute('aria-pressed',x===b);setTool('line')};
+});
 let annH='';
-function drawAnn(){misBusy=false;let h=ANN.map(a=>annHTML(a)).join('');if(FX.annDrag&&FX.annDrag.b)h+=annHTML({pv:1,mt:missType,k:FX.annDrag.k,a:FX.annDrag.a,b:FX.annDrag.b,c:annCol,s:annSize,km:Math.round(dist(FX.annDrag.a,FX.annDrag.b)*6371/50)*50});h+=chokeHTML()+portsHTML()+confHTML()+basesHTML();if(h!==annH){$('annl').innerHTML=h;annH=h}}
-function renderAnnList(){$('annList').innerHTML=ANN.length?ANN.map((a,i)=>`<div class="anr"><i style="background:${a.c}"></i><span>${a.k==='arrow'?'Seta':a.k==='text'?'“'+esc(a.t)+'”':a.k==='ruler'?'Distância · '+fmtKm(dist(a.a,a.b)*6371):a.k==='ring'?'Raio':a.k==='missile'?'Míssil · '+MT[a.mt||'icbm'][1]:'Ícone'}</span>${a.k==='ring'?`<input class="km" type="number" min="10" step="50" data-km="${i}" value="${a.km}"><small>km</small>`:''}<button class="x" data-x="${i}" aria-label="Apagar">×</button></div>`).join(''):'<p class="empty">Nenhuma anotação ainda.</p>'}
+function drawAnn(){misBusy=false;let h=ANN.map(a=>annHTML(a)).join('');if(FX.lineDrag&&FX.lineDrag.pts.length>1)h+=lineHTML({k:'line',st:lStyle,pts:FX.lineDrag.pts},1);if(FX.annDrag&&FX.annDrag.k==='profile'&&FX.annDrag.b)h+=rulerHTML({a:FX.annDrag.a,b:FX.annDrag.b,c:'#ffd34d'},1);else if(FX.annDrag&&FX.annDrag.b)h+=annHTML({pv:1,mt:missType,k:FX.annDrag.k,a:FX.annDrag.a,b:FX.annDrag.b,c:annCol,s:annSize,km:Math.round(dist(FX.annDrag.a,FX.annDrag.b)*6371/50)*50});h+=chokeHTML()+portsHTML()+confHTML()+basesHTML();if(PROF)h+=rulerHTML({a:PROF.a,b:PROF.b,c:'#ffd34d'},1);if(h!==annH){$('annl').innerHTML=h;annH=h}}
+function renderAnnList(){$('annList').innerHTML=ANN.length?ANN.map((a,i)=>`<div class="anr"><i style="background:${a.c}"></i><span>${a.k==='arrow'?'Seta':a.k==='text'?'“'+esc(a.t)+'”':a.k==='ruler'?'Distância · '+fmtKm(dist(a.a,a.b)*6371):a.k==='unit'?(AFF[a.af][1]+' · '+UTY[a.ty]+(a.t?' “'+esc(a.t)+'”':'')):a.k==='line'?LST[a.st][0]:a.k==='ring'?'Raio':a.k==='missile'?'Míssil · '+MT[a.mt||'icbm'][1]:'Ícone'}</span>${a.k==='ring'?`<input class="km" type="number" min="10" step="50" data-km="${i}" value="${a.km}"><small>km</small>`:''}<button class="x" data-x="${i}" aria-label="Apagar">×</button></div>`).join(''):'<p class="empty">Nenhuma anotação ainda.</p>'}
 $('annList').oninput=e=>{const k=e.target.dataset.km;if(k!=null){ANN[+k].km=Math.max(1,+e.target.value||1);kick(3)}};
 $('annList').onclick=e=>{const b=e.target.closest('[data-x]');if(b){ANN.splice(+b.dataset.x,1);renderAnnList();kick(5)}};
 $('annClear').onclick=()=>{ANN.length=0;renderAnnList();kick(5)};
@@ -2528,7 +2622,7 @@ if((navigator.hardwareConcurrency||8)<=4||innerWidth<700)setTimeout(()=>setQ(1))
 setTimeout(()=>{$('tgLite').onchange=e=>{QL.lock=e.target.checked;setQ(e.target.checked?3:0)}});
 
 /* ---------- thematic layers ---------- */
-const RAILC={night:'#e0c08a',polit:'#3a2418',light:'#3a2418',mil:'#2d2a20',parch:'#5a4030',sat:'#ffd9a0',phys:'#4a3020'};
+const RAILC={topo:'#1a1208',carta:'#111',night:'#e0c08a',polit:'#3a2418',light:'#3a2418',mil:'#2d2a20',parch:'#5a4030',sat:'#ffd9a0',phys:'#4a3020'};
 function decodeB64(j){const s=atob(j.b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);const buf=u.buffer;return n=>{const L=j.lay[n];return new globalThis[L.type](buf,L.off,L.len)}}
 async function buildRail(){if(RAIL)return;toast('Carregando ferrovias…');const j=await fetch('rail.json').then(r=>r.json());const A=decodeB64(j);
   const q=A('p'),pos=new Float32Array(q.length);for(let i=0;i<q.length;i+=2){pos[i]=q[i]/65535*2*Math.PI-Math.PI;pos[i+1]=q[i+1]/65535*Math.PI-Math.PI/2}
@@ -2621,8 +2715,8 @@ async function setEcon(mode){econMode=mode;$('ecoSel').value=mode||'';if(!mode){
   $('ecoLeg').innerHTML=`<b>${({gdp:'PIB',pc:'PIB per capita',pop:'População'})[mode]}</b>`+ECOR.map((c,i)=>`<div><i style="background:${c}"></i>${lb[i]}</div>`).join('')+`<small>Fonte: Natural Earth · dados de 2019</small>`;$('ecoLeg').hidden=false;kick(10)}
 setTimeout(()=>{$('tgRail').onchange=e=>setRail(e.target.checked);$('tgPorts').onchange=e=>setPorts(e.target.checked);$('tgConf').onchange=e=>setConf(e.target.checked);$('ecoSel').onchange=e=>setEcon(e.target.value||null)});
 /* map types */
-const MAPT0=0;const MAPT=[['pol','Político','polit',{}],['phys','Físico e relevo','phys',{water:1}],['hydro','Hídrico','light',{water:1,hydro:1}],['rail','Ferroviário e portos','light',{rail:1,ports:1}],['econ','Econômico','polit',{econ:'pc',ports:1,choke:1}],['mil','Militar','mil',{conf:1,choke:1,rail:1,bases:1}],['conf','Conflitos atuais','night',{conf:1}],['sat','Satélite','sat',{}]];
-const MAPI={pol:'<path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2z"/><path d="M9 4v14M15 6v14"/>',phys:'<path d="M2.5 19l6-10 4 6 3-4 6 8z"/><path d="M7 11.5l1.5 1.5 1.5-1.5"/>',hydro:'<path d="M3 8c3-2 5 2 8 0s5-2 8 0M3 13c3-2 5 2 8 0s5-2 8 0M3 18c3-2 5 2 8 0s5-2 8 0"/>',rail:'<path d="M7 3l-3 18M17 3l3 18M6 7h12M5.4 12h13.2M4.8 17h14.4"/>',econ:'<path d="M4 20V10M10 20V5M16 20v-8M22 20H2"/>',mil:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>',conf:'<circle cx="12" cy="12" r="8"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/>',sat:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17"/>'};
+const MAPT0=0;const MAPT=[['pol','Político','polit',{}],['phys','Físico e relevo','phys',{water:1}],['hydro','Hídrico','light',{water:1,hydro:1}],['rail','Ferroviário e portos','light',{rail:1,ports:1}],['econ','Econômico','polit',{econ:'pc',ports:1,choke:1}],['mil','Militar','mil',{conf:1,choke:1,rail:1,bases:1}],['conf','Conflitos atuais','night',{conf:1}],['sat','Satélite','sat',{}],['topo','Topográfico (curvas de nível)','topo',{water:1}],['carta','Carta militar (estradas, florestas)','carta',{}],['gen','Estado-Maior','topo',{water:1,rail:1,bases:1,conf:1,choke:1}]];
+const MAPI={topo:'<path d="M3 18c3-1 4-5 7-5s4 3 7 2 3-4 4-5"/><path d="M3 13c3-1 4-4 7-4s4 2 7 1"/><path d="M6 8c2-1 3-3 6-3"/>',carta:'<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M9 4v16"/><circle cx="15" cy="15" r="2"/>',gen:'<path d="M12 2l2.5 5 5.5.8-4 3.9 1 5.5L12 14.6 7 17.2l1-5.5-4-3.9 5.5-.8z"/><path d="M5 22h14"/>',pol:'<path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2z"/><path d="M9 4v14M15 6v14"/>',phys:'<path d="M2.5 19l6-10 4 6 3-4 6 8z"/><path d="M7 11.5l1.5 1.5 1.5-1.5"/>',hydro:'<path d="M3 8c3-2 5 2 8 0s5-2 8 0M3 13c3-2 5 2 8 0s5-2 8 0M3 18c3-2 5 2 8 0s5-2 8 0"/>',rail:'<path d="M7 3l-3 18M17 3l3 18M6 7h12M5.4 12h13.2M4.8 17h14.4"/>',econ:'<path d="M4 20V10M10 20V5M16 20v-8M22 20H2"/>',mil:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>',conf:'<circle cx="12" cy="12" r="8"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/>',sat:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17"/>'};
 let mapType='';let HYDRO=false;
 function applyMapType(id){const m=MAPT.find(x=>x[0]===id);if(!m||RUN.on)return;mapType=id;const o=m[3];
   if(econMode&&!o.econ)setEcon(null);setStyle(m[2]);
@@ -2710,11 +2804,23 @@ addEventListener('resize',()=>{if(TI>=0)tourShow()});
 const TSRC={sat:{u:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',max:18,min:4,attr:'Satélite © Esri, Maxar, Earthstar Geographics'},
  hill:{u:'https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}',max:15,min:5,attr:'Relevo © Esri'}};
 const mkTL=(key,mode)=>({key,mode,src:TSRC[key],cache:new Map(),k:{value:0},cov:0,z:0,err:0});
+TSRC.dem={u:'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png',max:15,min:2,attr:'Relevo: Mapzen Terrain Tiles (SRTM, GMTED, ETOPO1)'};
+TSRC.otm={u:'https://tile.opentopomap.org/{z}/{x}/{y}.png',max:17,min:3,attr:'Carta © OpenTopoMap (CC-BY-SA) · dados © OpenStreetMap'};
 TSRC.sat2={u:'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/{z}/{y}/{x}.jpg',max:14,min:4,attr:'Sentinel-2 cloudless © EOX (dados Copernicus)'};
-const TL={sat:mkTL('sat','base'),hill:mkTL('hill','mul')};let tLoads=0,tLast=0,tCam='',tRef=false,hillOn=true,tAttr='';const TQ=[],tUp=[];
+const TL={dem:mkTL('dem','dem'),otm:mkTL('otm','base'),sat:mkTL('sat','base'),hill:mkTL('hill','mul')};let tLoads=0,tLast=0,tCam='',tRef=false,hillOn=true,tAttr='';const TQ=[],tUp=[];
 const TVS=COMMON+`uniform float uR;varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(proj(position.xy,uR),1.0);}`;
 const TFB=`uniform sampler2D uT;varying vec2 vUv;void main(){vec3 c=texture2D(uT,vUv).rgb;gl_FragColor=vec4(pow(c,vec3(2.2))*1.05,1.0);}`;
 const TFM=`uniform sampler2D uT;uniform float uA;varying vec2 vUv;void main(){float l=dot(texture2D(uT,vUv).rgb,vec3(0.333));vec3 c=mix(vec3(1.0),vec3(clamp(pow(l/0.74,1.6),0.3,1.3)),uA);gl_FragColor=vec4(c,1.0);}`;
+const TFD=`uniform sampler2D uT;uniform float uI;uniform float uZ;varying vec2 vUv;
+float H(vec2 uv){vec3 c=texture2D(uT,uv).rgb*255.0;return c.r*256.0+c.g+c.b/256.0-32768.0;}
+vec3 hyp(float h){if(h<=0.0){float d=clamp(-h/6000.0,0.0,1.0);return mix(vec3(0.63,0.80,0.92),vec3(0.10,0.24,0.45),pow(d,0.6));}
+ vec3 c=mix(vec3(0.42,0.62,0.38),vec3(0.66,0.74,0.46),smoothstep(0.0,300.0,h));c=mix(c,vec3(0.88,0.82,0.58),smoothstep(250.0,900.0,h));c=mix(c,vec3(0.74,0.56,0.38),smoothstep(800.0,2000.0,h));c=mix(c,vec3(0.60,0.50,0.46),smoothstep(1900.0,3500.0,h));return mix(c,vec3(0.97,0.97,0.98),smoothstep(3600.0,5200.0,h));}
+void main(){float e=1.0/256.0;float h=H(vUv),hx=H(vUv+vec2(e,0.0)),hy=H(vUv+vec2(0.0,e));
+ float mpp=40075016.0/(256.0*exp2(uZ));vec3 n=normalize(vec3((h-hx)/mpp*2.2,(hy-h)/mpp*2.2,1.0));float sh=clamp(dot(n,normalize(vec3(-0.6,0.6,0.7))),0.0,1.0);
+ vec3 c=hyp(h)*(0.55+0.6*sh);
+ if(h>0.0){float v=h/uI,fw=max(fwidth(v),1e-4),f=abs(fract(v-0.5)-0.5)/fw;float idx=step(0.5,1.0-abs(fract(v/5.0-0.5)-0.5)*5.0);
+  float ln=1.0-smoothstep(0.4,1.2+idx*0.6,f);c=mix(c,vec3(0.42,0.27,0.14),ln*(0.55+0.3*idx)*smoothstep(0.0,0.5,1.0/fw*0.02+0.5));}
+ gl_FragColor=vec4(pow(c,vec3(2.2)),1.0);}`;
 const tLat=(y,n)=>Math.atan(Math.sinh(Math.PI*(1-2*y/n)));
 function tileGeo(z,x,y){const n=1<<z,s=z<5?20:z<8?12:z<11?6:4,pos=[],uv=[],idx=[];
   for(let j=0;j<=s;j++){const lat=tLat(y+j/s,n);for(let i=0;i<=s;i++){pos.push((x+i/s)/n*2*Math.PI-Math.PI,lat,0);uv.push(i/s,1-j/s)}}
@@ -2726,15 +2832,15 @@ function tPump(){while(tLoads<8&&TQ.length){const [L,t]=TQ.pop();if(!L.cache.has
   img.onload=()=>{if(!fin())return;L.ok=1;tUp.push([L,t,img]);kick(4);tPump()};img.onerror=()=>{if(!fin())return;t.st=3;L.err++;if(L===TL.sat&&L.src!==TSRC.sat2&&L.err>6&&!L.ok){L.src=TSRC.sat2;for(const q of L.cache.values())if(q.st===3)q.st=0;tRef=true;kick(5)}tPump()};
   img.src=L.src.u.replace('{z}',t.z).replace('{y}',t.y).replace('{x}',t.x)}}
 function tileUploads(){let n=0;while(tUp.length&&n<6){const [L,t,img]=tUp.shift();n++;if(!L.cache.has(t.k))continue;
-  const tex=new THREE.Texture(img);tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());tex.minFilter=THREE.LinearMipmapLinearFilter;tex.generateMipmaps=true;tex.needsUpdate=true;
-  const mat=L.mode==='base'?new THREE.ShaderMaterial({uniforms:{...U,uT:{value:tex},uR:{value:1.0008+t.z*2e-6}},vertexShader:TVS,fragmentShader:TFB,side:THREE.DoubleSide})
+  const tex=new THREE.Texture(img);if(L.mode==='dem'){tex.minFilter=tex.magFilter=THREE.NearestFilter;tex.generateMipmaps=false;tex.needsUpdate=true}else{tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());tex.minFilter=THREE.LinearMipmapLinearFilter;tex.generateMipmaps=true;tex.needsUpdate=true}
+  const mat=L.mode==='dem'?new THREE.ShaderMaterial({uniforms:{...U,uT:{value:tex},uR:{value:1.0008+t.z*2e-6},uI:{value:t.z<6?500:t.z<8?250:t.z<10?100:t.z<12?50:20},uZ:{value:t.z}},vertexShader:TVS,fragmentShader:TFD,side:THREE.DoubleSide,extensions:{derivatives:true}}):L.mode==='base'?new THREE.ShaderMaterial({uniforms:{...U,uT:{value:tex},uR:{value:1.0008+t.z*2e-6}},vertexShader:TVS,fragmentShader:TFB,side:THREE.DoubleSide})
     :new THREE.ShaderMaterial({uniforms:{...U,uT:{value:tex},uR:{value:1.00175+t.z*2e-6},uA:L.k},vertexShader:TVS,fragmentShader:TFM,side:THREE.DoubleSide,transparent:true,depthWrite:false,blending:THREE.MultiplyBlending,premultipliedAlpha:true});
-  const m=new THREE.Mesh(tileGeo(t.z,t.x,t.y),mat);m.frustumCulled=false;m.renderOrder=L.mode==='base'?.5:1.5;m.visible=false;scene.add(m);t.m=m;t.tex=tex;t.st=2}
+  const m=new THREE.Mesh(tileGeo(t.z,t.x,t.y),mat);m.frustumCulled=false;m.renderOrder=L.mode==='mul'?1.5:.5;m.visible=false;scene.add(m);t.m=m;t.tex=tex;t.st=2}
   if(n){tRef=true;kick(3)}}
 function tileEvict(L){const now=performance.now();for(const t of L.cache.values())if((t.st===1||t.st===0||t.st===3)&&now-t.used>3000)L.cache.delete(t.k);if(L.cache.size<=260)return;const arr=[...L.cache.values()].filter(t=>t.st===2&&!(t.m&&t.m.visible)&&now-t.used>1500).sort((a,b)=>a.used-b.used);
   for(const t of arr.slice(0,L.cache.size-200)){if(t.m){scene.remove(t.m);t.m.geometry.dispose();t.m.material.dispose();t.tex.dispose()}L.cache.delete(t.k)}}
 function viewZoom(){const cx=innerWidth/2,cy=innerHeight/2,a=geoAt(cx,cy),b=geoAt(cx+80,cy);if(!a||!b)return null;const r=dist(a,b)/80/DPR;if(!(r>0))return null;return{a,z:Math.log2(2*Math.PI*Math.cos(a.lat)/(256*r))}}
-function tileWant(L){return L===TL.sat?theme==='sat':hillOn&&theme!=='sat'&&$('tgRelief').checked}
+function tileWant(L){if(L===TL.dem)return theme==='topo';if(L===TL.otm)return theme==='carta';return L===TL.sat?theme==='sat':hillOn&&!['sat','topo','carta'].includes(theme)&&$('tgRelief').checked}
 function tileLayer(L,vz){const hide=()=>{for(const t of L.cache.values())if(t.m)t.m.visible=false;L.cov=0};
   if(!tileWant(L)||!vz)return hide();let z=Math.min(L.src.max,Math.ceil(vz.z-.3));if(z<L.src.min)return hide();
   const pts=[];for(let gy=0;gy<=5;gy++)for(let gx=0;gx<=7;gx++){const g=geoAt(innerWidth*gx/7,innerHeight*gy/5);if(g)pts.push(g)}
@@ -2749,9 +2855,9 @@ function tileLayer(L,vz){const hide=()=>{for(const t of L.cache.values())if(t.m)
   tPump();for(const t of L.cache.values())if(t.m)t.m.visible=vis.has(t);L.cov=need?have/need:0;L.z=z;tileEvict(L)}
 function tileUpdate(now){const ch=camera.position.toArray().map(v=>v.toFixed(5)).join()+theme+view+(+$('tgRelief').checked);
   if(ch===tCam&&!tRef)return;if(now-tLast<130){dirtyF=Math.max(dirtyF,2);return}tLast=now;tCam=ch;tRef=false;
-  const vz=viewZoom();tileLayer(TL.sat,vz);tileLayer(TL.hill,vz);
-  TL.sat.tk=vz&&TL.sat.cov>.5?Math.max(0,Math.min(1,(vz.z-3.6)*1.2)):0;TL.hill.tk=vz&&TL.hill.cov>.3?Math.max(0,Math.min(1,(vz.z-5)/1.6)):0;
-  const at=[TL.sat,TL.hill].filter(L=>L.cov>0).map(L=>L.src.attr).join(' · ');if(at!==tAttr){tAttr=at;$('attr').textContent=at;$('attr').hidden=!at}}
+  const vz=viewZoom();tileLayer(TL.sat,vz);tileLayer(TL.hill,vz);tileLayer(TL.dem,vz);tileLayer(TL.otm,vz);
+  TL.sat.tk=0;for(const L of [TL.sat,TL.dem,TL.otm])if(L.cov>.5&&vz)TL.sat.tk=Math.max(TL.sat.tk,Math.max(0,Math.min(1,(vz.z-(L===TL.dem?1.6:3.6))*1.2)));TL.hill.tk=vz&&TL.hill.cov>.3?Math.max(0,Math.min(1,(vz.z-5)/1.6)):0;
+  const at=[TL.sat,TL.hill,TL.dem,TL.otm].filter(L=>L.cov>0).map(L=>L.src.attr).join(' · ');if(at!==tAttr){tAttr=at;$('attr').textContent=at;$('attr').hidden=!at}}
 function tileEase(){let b=false;if(landU){const d=(TL.sat.tk||0)-landU.uTileK.value;if(Math.abs(d)>.003){landU.uTileK.value+=d*.12;b=true}else landU.uTileK.value=TL.sat.tk||0}
   const d2=(TL.hill.tk||0)-TL.hill.k.value;if(Math.abs(d2)>.003){TL.hill.k.value+=d2*.12;b=true}else TL.hill.k.value=TL.hill.tk||0;if(b)dirtyF=Math.max(dirtyF,2)}
 setTimeout(()=>{$('tgHD').onchange=e=>{hillOn=e.target.checked;tRef=true;kick(5)}});
@@ -2837,9 +2943,59 @@ function basesHTML(){if(!basesOn)return'';const d=camera.position.distanceTo(con
     h+=`<title>${esc(n)} · ${esc(tr(BOP[o][1]))}</title></g>`}return h}
 function setBases(on){basesOn=on;$('tgBases').checked=on;$('basesLeg').hidden=!on;kick(5)}
 setTimeout(()=>{$('tgBases').onchange=e=>setBases(e.target.checked);$('basesLeg').innerHTML=Object.values(BOP).map(([c,n])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')+'<small>Bases: posições aproximadas, fontes abertas.</small>'});
+
+/* ---------- terrain intelligence ---------- */
+function toUTM(lat,lon){const a=6378137,f=1/298.257223563,k0=.9996,e2=f*(2-f),ep2=e2/(1-e2);let zone=Math.floor((lon+180)/6)+1;
+  if(lat>=56&&lat<64&&lon>=3&&lon<12)zone=32;if(lat>=72&&lat<84){if(lon>=0&&lon<9)zone=31;else if(lon>=9&&lon<21)zone=33;else if(lon>=21&&lon<33)zone=35;else if(lon>=33&&lon<42)zone=37}
+  const l0=((zone-1)*6-180+3)*Math.PI/180,ph=lat*Math.PI/180,la=lon*Math.PI/180,N=a/Math.sqrt(1-e2*Math.sin(ph)**2),T=Math.tan(ph)**2,C=ep2*Math.cos(ph)**2,A=Math.cos(ph)*(la-l0);
+  const M=a*((1-e2/4-3*e2*e2/64-5*e2**3/256)*ph-(3*e2/8+3*e2*e2/32+45*e2**3/1024)*Math.sin(2*ph)+(15*e2*e2/256+45*e2**3/1024)*Math.sin(4*ph)-(35*e2**3/3072)*Math.sin(6*ph));
+  const E=k0*N*(A+(1-T+C)*A**3/6+(5-18*T+T*T+72*C-58*ep2)*A**5/120)+500000;let No=k0*(M+N*Math.tan(ph)*(A*A/2+(5-T+9*C+4*C*C)*A**4/24+(61-58*T+T*T+600*C-330*ep2)*A**6/720));if(lat<0)No+=1e7;return{zone,E,N:No}}
+function mgrs(lat,lon){if(lat<-80||lat>84)return'—';const u=toUTM(lat,lon),bands='CDEFGHJKLMNPQRSTUVWXX',band=bands[Math.floor((lat+80)/8)];
+  const set=u.zone%6||6,colL=['ABCDEFGH','JKLMNPQR','STUVWXYZ'][(set-1)%3],rowL='ABCDEFGHJKLMNPQRSTUV',col=colL[Math.floor(u.E/1e5)-1],row=rowL[(Math.floor(u.N/1e5)+(set%2===0?5:0))%20];
+  const e=String(Math.floor(u.E%1e5)).padStart(5,'0'),n=String(Math.floor(u.N%1e5)).padStart(5,'0');return `${u.zone}${band} ${col}${row} ${e} ${n}`}
+const DEMC=new Map();
+function demTile(z,x,y){const k=z+'/'+x+'/'+y;if(DEMC.has(k))return DEMC.get(k);const pr=new Promise((ok,no)=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);try{ok(g.getImageData(0,0,256,256).data)}catch(e){no(e)}};im.onerror=no;im.src=TSRC.dem.u.replace('{z}',z).replace('{x}',x).replace('{y}',y)});
+  DEMC.set(k,pr);if(DEMC.size>300)DEMC.delete(DEMC.keys().next().value);pr.catch(()=>DEMC.delete(k));return pr}
+function demXY(lat,lon,z){const n=2**z,x=(lon+180)/360*n,la=Math.max(-85,Math.min(85,lat))*Math.PI/180,y=(1-Math.log(Math.tan(la)+1/Math.cos(la))/Math.PI)/2*n;return{tx:Math.floor(x),ty:Math.floor(y),px:Math.min(255,Math.floor((x%1)*256)),py:Math.min(255,Math.floor((y%1)*256))}}
+async function elevAt(lat,lon,z=12){const q=demXY(lat,lon,z),d=await demTile(z,q.tx,q.ty),i=(q.py*256+q.px)*4;return d[i]*256+d[i+1]+d[i+2]/256-32768}
+async function elevMany(pts,z){return Promise.all(pts.map(p=>elevAt(p.lat,p.lon,z).catch(()=>NaN)))}
+async function slopeAt(lat,lon){const dl=.0012,[h,he,hn]=await elevMany([{lat,lon},{lat,lon:lon+dl/Math.cos(lat*D2R)},{lat:lat+dl,lon}],12);const m=dl*111320;return{h,sl:Math.atan(Math.hypot(he-h,hn-h)/m)/D2R}}
+function terrClass(h,sl){if(!(h>-1e4))return'—';if(h<=0)return h<-200?'Mar profundo':'Mar / litoral';if(sl>25)return'Montanha íngreme · intransitável para blindados';if(h>3000)return'Alta montanha';if(h>1500||sl>15)return'Montanhoso · difícil para veículos';if(sl>7||h>600)return'Colinas · movimento lento';return'Planície · favorável a blindados'}
+const WMO={0:'Céu limpo',1:'Quase limpo',2:'Parcialmente nublado',3:'Nublado',45:'Nevoeiro',48:'Nevoeiro com geada',51:'Garoa fraca',53:'Garoa',55:'Garoa forte',61:'Chuva fraca',63:'Chuva',65:'Chuva forte',66:'Chuva congelante',67:'Chuva congelante forte',71:'Neve fraca',73:'Neve',75:'Neve forte',77:'Grãos de neve',80:'Pancadas de chuva',81:'Pancadas fortes',82:'Pancadas violentas',85:'Pancadas de neve',86:'Neve forte',95:'Trovoada',96:'Trovoada com granizo',99:'Trovoada forte com granizo'};
+async function weatherAt(lat,lon){const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}&current=temperature_2m,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,visibility,snow_depth&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,sunrise,sunset&forecast_days=3&timezone=auto`;return fetch(u).then(r=>r.json())}
+const cdir=d=>['N','NE','L','SE','S','SO','O','NO'][Math.round(d/45)%8];
+function nearCities(lat,lon,n=3){if(!cities)return[];const a={lat:lat*D2R,lon:lon*D2R};return cities.map(c=>[c,dist(a,c)*6371]).sort((x,y)=>x[1]-y[1]).slice(0,n)}
+async function runIntel(g,sx,sy){const lat=g.lat/D2R,lon=g.lon/D2R,id=pick(sx,sy),r=id?regions[id-1]:null,cn=r?countries[r.c]:null;
+  const box=$('intel');box.classList.add('on');$('intelB').innerHTML=`<div class="ihd"><b>${r?esc(r.n||'')+(cn?' · '+esc(cn.n):''):tr('Oceano / águas internacionais')}</b><small>${lat.toFixed(4)}°, ${lon.toFixed(4)}°</small></div>
+   <div class="igr"><span>MGRS</span><b data-notr>${mgrs(lat,lon)}</b><span>${tr('Altitude')}</span><b id="iEl">…</b><span>${tr('Declive')}</span><b id="iSl">…</b><span>${tr('Terreno')}</span><b id="iTe">…</b><span>${tr('Cidades próximas')}</span><b>${nearCities(lat,lon).map(([c,d])=>esc(c.n)+' '+Math.round(d)+' km').join(' · ')}</b></div>
+   <div class="iwx" id="iWx">${tr('Buscando clima…')}</div>`;kick(3);
+  slopeAt(lat,lon).then(({h,sl})=>{$('iEl').textContent=isNaN(h)?'—':Math.round(h).toLocaleString()+' m';$('iSl').textContent=isNaN(sl)?'—':sl.toFixed(1)+'°';$('iTe').textContent=tr(terrClass(h,sl))}).catch(()=>{$('iEl').textContent=$('iSl').textContent=$('iTe').textContent=tr('sem dados')});
+  weatherAt(lat,lon).then(w=>{const c=w.current,d=w.daily;if(!c)throw 0;
+    $('iWx').innerHTML=`<div class="wxn"><b>${Math.round(c.temperature_2m)}°C</b><span>${tr(WMO[c.weather_code]||'')}</span></div><div class="igr"><span>${tr('Vento')}</span><b>${Math.round(c.wind_speed_10m)} km/h ${cdir(c.wind_direction_10m)}</b><span>${tr('Nuvens')}</span><b>${c.cloud_cover}%</b><span>${tr('Visibilidade')}</span><b>${c.visibility!=null?(c.visibility/1000).toFixed(1)+' km':'—'}</b><span>${tr('Neve no chão')}</span><b>${c.snow_depth?Math.round(c.snow_depth*100)+' cm':'—'}</b><span>${tr('Sol')}</span><b>${(d.sunrise[0]||'').slice(11)} – ${(d.sunset[0]||'').slice(11)}</b></div>
+     <div class="wxd">${d.time.map((t,i)=>`<span><small>${t.slice(8,10)}/${t.slice(5,7)}</small>${Math.round(d.temperature_2m_min[i])}°/${Math.round(d.temperature_2m_max[i])}° · ${d.precipitation_sum[i]} mm</span>`).join('')}</div><small class="src">${tr('Clima: Open-Meteo · relevo: SRTM')}</small>`})
+   .catch(()=>{$('iWx').textContent=tr('Clima indisponível agora')})}
+/* elevation profile + line of sight */
+let LOSH=[2,2];
+async function runProfile(a,b){const A=unit(a.lon,a.lat),B=unit(b.lon,b.lat),D=dist(a,b)*6371,n=180,pts=[];for(let i=0;i<=n;i++){const q=ll(slerpU(A,B,i/n));pts.push({lat:q.lat/D2R,lon:q.lon/D2R})}
+  const z=D<40?12:D<150?11:D<500?9:D<1500?7:5;const box=$('intel');box.classList.add('on');$('intelB').innerHTML=`<div class="ihd"><b>${tr('Perfil do terreno')}</b><small>${fmtKm(D)}</small></div><div class="iwx">${tr('Calculando…')}</div>`;
+  const H=await elevMany(pts,z);if(H.every(v=>isNaN(v))){$('intelB').querySelector('.iwx').textContent=tr('Relevo indisponível agora');return}
+  for(let i=0;i<H.length;i++)if(isNaN(H[i]))H[i]=H[i-1]||0;
+  const k=4/3,R=6371000,Dm=D*1000,hA=H[0]+LOSH[0],hB=H[n]+LOSH[1];let blocked=[],vis=true;
+  for(let i=1;i<n;i++){const t=i/n,dA=Dm*t,bulge=dA*(Dm-dA)/(2*R*k),line=hA+(hB-hA)*t;const bl=H[i]+bulge>line;blocked.push(bl);if(bl)vis=false}
+  const mn=Math.min(...H),mx=Math.max(...H,hA,hB);let up=0,dn=0;for(let i=1;i<=n;i++){const d=H[i]-H[i-1];if(d>0)up+=d;else dn-=d}
+  const W=300,Ht=120,X=i=>i/n*W,Y=h=>Ht-6-(h-mn)/(Math.max(1,mx-mn))*(Ht-14);
+  let area=`M0,${Ht}`+H.map((h,i)=>`L${X(i).toFixed(1)},${Y(h).toFixed(1)}`).join('')+`L${W},${Ht}Z`;
+  let red='';blocked.forEach((bl,j)=>{if(bl){const i=j+1;red+=`<rect x="${X(i-.5).toFixed(1)}" y="0" width="${(W/n).toFixed(2)}" height="${Ht}" fill="#ff3b30" opacity=".18"/>`}});
+  $('intelB').innerHTML=`<div class="ihd"><b>${tr('Perfil do terreno')}</b><small>${fmtKm(D)}</small></div>
+   <svg viewBox="0 0 ${W} ${Ht}" class="prof">${red}<path d="${area}" fill="#8a7350" stroke="#3a2a14" stroke-width="1"/><line x1="0" y1="${Y(hA)}" x2="${W}" y2="${Y(hB)}" stroke="${vis?'#34c759':'#ff3b30'}" stroke-width="1.6" stroke-dasharray="5 3"/><circle cx="0" cy="${Y(hA)}" r="3" fill="#fff"/><circle cx="${W}" cy="${Y(hB)}" r="3" fill="#fff"/></svg>
+   <div class="igr"><span>${tr('Linha de visada')}</span><b style="color:${vis?'#34c759':'#ff6b5e'}">${vis?tr('Visível (A vê B)'):tr('Bloqueada pelo relevo')}</b><span>${tr('Altitude mín./máx.')}</span><b>${Math.round(mn)} / ${Math.round(Math.max(...H))} m</b><span>${tr('Subida / descida')}</span><b>+${Math.round(up)} / −${Math.round(dn)} m</b><span>${tr('Altura do observador')}</span><b><select id="losA" data-notr>${[2,10,30,100,1000,10000].map(v=>`<option ${v===LOSH[0]?'selected':''} value="${v}">${v} m</option>`).join('')}</select> → <select id="losB" data-notr>${[2,10,30,100,1000,10000].map(v=>`<option ${v===LOSH[1]?'selected':''} value="${v}">${v} m</option>`).join('')}</select></b></div>
+   <small class="src">${tr('Considera a curvatura da Terra e a refração (k = 4/3). Relevo: SRTM.')}</small>`;
+  $('losA').onchange=e=>{LOSH[0]=+e.target.value;runProfile(a,b)};$('losB').onchange=e=>{LOSH[1]=+e.target.value;runProfile(a,b)};PROF={a,b};kick(3)}
+let PROF=null;
+$('intelX').onclick=()=>{$('intel').classList.remove('on');PROF=null;kick(3)};
 /* ---------- map styles ---------- */
 let themeAnim=null;
-const THUMB={phys:['#1d4f7a','#5f9cc6','#6f8a45','#a88a5a'],sat:['#06213a','#0d3a5e','#5a6b3a','#8a7a52'],mil:['#17211b','#22322a','#4b5236','#5a6040'],night:['#04121b','#0e3b4d','#2c3a40','#2c3a40'],polit:['#5f9cc4','#a8d2ea','#f2d8a7','#c9dfb0'],light:['#9ccfe3','#b7dcea','#f2efe9','#f2efe9'],parch:['#a9b9ae','#cfd2bb','#f1e3c0','#e6d3a8']};
+const THUMB={topo:['#1d3f66','#7fb2d6','#8a9a6a','#a07a50'],carta:['#9cc4de','#e8e4d4','#c8d8b0','#333'],phys:['#1d4f7a','#5f9cc6','#6f8a45','#a88a5a'],sat:['#06213a','#0d3a5e','#5a6b3a','#8a7a52'],mil:['#17211b','#22322a','#4b5236','#5a6040'],night:['#04121b','#0e3b4d','#2c3a40','#2c3a40'],polit:['#5f9cc4','#a8d2ea','#f2d8a7','#c9dfb0'],light:['#9ccfe3','#b7dcea','#f2efe9','#f2efe9'],parch:['#a9b9ae','#cfd2bb','#f1e3c0','#e6d3a8']};
 STY.sat&&0;
 $('styles').innerHTML=Object.keys(STY).map(k=>{const t=THUMB[k];return `<button data-s="${k}" aria-pressed="${k===theme}"><i style="background:radial-gradient(ellipse 30% 22% at 38% 40%,${t[2]} 96%,transparent 100%),radial-gradient(ellipse 22% 26% at 64% 62%,${t[3]} 96%,transparent 100%),radial-gradient(circle at 45% 40%,${t[1]},${t[0]} 75%)"></i>${STY[k].name}</button>`}).join('');
 $('styles').onclick=e=>{const b=e.target.closest('[data-s]');if(b&&land)setStyle(b.dataset.s)};
