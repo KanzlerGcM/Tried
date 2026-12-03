@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://triedadasd.vercel.app/sitemap.xml

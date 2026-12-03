@@ -3,8 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Atlas Vivo</title>
-<meta name="description" content="Editor de mapas animados de geopolítica: conquistas, alianças, golpes e guerras no globo.">
+<title>Atlas Vivo · Mapas geopolíticos animados, grátis</title>
+<meta name="description" content="Crie mapas geopolíticos animados no navegador, de graça: guerras, alianças (OTAN, BRICS), conflitos atuais ao vivo, mísseis, aulas prontas e vídeos para redes sociais. Animated geopolitical maps, free.">
+<meta name="keywords" content="mapa geopolítico, geopolítica, mapa animado, mapa de guerra, OTAN, BRICS, conflitos atuais, geopolitics map, animated map, war map, mapa geopolítico animado">
+<link rel="canonical" href="https://triedadasd.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Atlas Vivo">
+<meta property="og:title" content="Atlas Vivo · Mapas geopolíticos animados">
+<meta property="og:description" content="Guerras, alianças, conflitos atuais ao vivo e mísseis no globo. Aulas prontas e vídeo para redes. Grátis, sem cadastro.">
+<meta property="og:image" content="https://triedadasd.vercel.app/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://triedadasd.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Atlas Vivo · Mapas geopolíticos animados">
+<meta name="twitter:description" content="Guerras, alianças, conflitos ao vivo e mísseis no globo. Grátis.">
+<meta name="twitter:image" content="https://triedadasd.vercel.app/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Atlas Vivo","url":"https://triedadasd.vercel.app/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":["pt-BR","en","es"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Animated geopolitical map editor: wars, alliances, live conflicts, missiles and ready-made history lessons."}</script>
+<script src="i18n.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 <meta name="theme-color" content="#15171c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -336,6 +352,20 @@ body.pres .legend{bottom:22px;left:24px}body.pres .lg .x{display:none}
 
 
 body:not(.story) #secEv{display:none}
+
+.langsel{height:30px;border:1px solid var(--line);background:var(--ui2);color:var(--ink);border-radius:7px;font:600 12px Inter;padding:0 6px;cursor:pointer;margin-right:4px}
+#shareBtn{gap:6px}
+.welcome{position:fixed;inset:0;z-index:95;background:radial-gradient(ellipse at 70% 30%,rgba(40,70,110,.55),rgba(5,8,12,.92));display:none;place-items:center;backdrop-filter:blur(2px)}.welcome.on{display:grid}
+.wb{width:min(640px,calc(100vw - 32px));color:#eef2f5}.wlogo{display:flex;align-items:center;gap:10px;color:#fff}.wlogo b{font:800 22px Inter;letter-spacing:.01em}
+.wb h1{font:800 clamp(30px,5vw,50px)/1.03 'Barlow Condensed',Inter,sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:18px 0 12px}
+.wb p{font:400 16px/1.55 Inter;color:#c9d2da;margin:0 0 22px}.wbt{display:flex;gap:8px;flex-wrap:wrap}.wbt .btn{height:42px;padding:0 18px;font-size:14px}
+.wlang{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:26px;flex-wrap:wrap}.wlang small{color:#94a0ab}.wlang span{display:flex;gap:4px}.wlang button{border:1px solid rgba(255,255,255,.18);background:none;color:#dfe5ea;border-radius:6px;padding:5px 10px;font:500 12px Inter;cursor:pointer}.wlang button:hover{background:rgba(255,255,255,.08)}
+.shr{display:flex;gap:6px}.shr input{flex:1;min-width:0;font-size:12px}
+.bleg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:var(--mute);padding:2px 0 6px}.bleg span{display:flex;align-items:center;gap:5px}.bleg i{width:10px;height:10px;border-radius:3px}.bleg small{flex-basis:100%;color:var(--dim)}
+.embbadge{display:none}
+body.embed .top,body.embed .rail,body.embed .insp,body.embed .stat,body.embed .tl,body.embed .scn,body.embed .mc,body.embed .phint{display:none!important}
+body.embed .embbadge{display:block;position:fixed;right:12px;top:12px;z-index:40;background:rgba(10,12,15,.8);color:#fff;font:600 12px Inter;padding:6px 10px;border-radius:8px;text-decoration:none;border:1px solid rgba(255,255,255,.15);cursor:pointer}
+@media (max-width:700px){#shareBtn span{display:none}}
 .itabs{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:8px 10px;background:var(--ui);border-bottom:1px solid var(--line)}
 .itabs button{height:30px;border:0;border-radius:7px;background:none;color:var(--mute);font:600 12px Inter;cursor:pointer}.itabs button:hover{color:var(--ink);background:var(--ui2)}.itabs button[aria-pressed=true]{background:var(--accbg);color:var(--ink)}
 .insp [data-tab]{display:none}.insp[data-t=map] [data-tab=map],.insp[data-t=draw] [data-tab=draw],.insp[data-t=sel] [data-tab=sel],.insp[data-t=set] [data-tab=set]{display:block}
@@ -400,12 +430,14 @@ body.pres .ecoleg{left:24px;top:auto;bottom:80px}
   <span class="vr"></span>
   <button class="btn ghost" id="projBtn"><span>Projeto</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 10l5 5 5-5"/></svg></button>
   <input class="pname" id="pname" value="História sem título" aria-label="Nome do projeto"><span class="saved" id="saved"></span>
-  <div class="menu" id="projMenu"><button id="pmNew">Novo projeto</button><button id="pmSave">Salvar <kbd>Ctrl S</kbd></button><div class="mh">Abrir</div><div id="projList"></div><div class="msep"></div><button id="pmExport">Exportar arquivo do projeto (.json)</button><button id="pmImport">Importar arquivo…</button><div class="msep"></div><div class="mh">Vídeo</div><div class="fmt" id="fmtSeg"><button data-f="h" aria-pressed="true">16:9</button><button data-f="v" aria-pressed="false">9:16 TikTok</button><button data-f="s" aria-pressed="false">1:1</button></div><button id="pmVideo">Gravar vídeo da história (.webm)</button><div class="msep"></div><button id="pmPng">Imagem do mapa em alta resolução (.png)</button><button id="pmPsd">Arquivo editável com camadas (.psd)</button></div>
+  <div class="menu" id="projMenu"><button id="pmNew">Novo projeto</button><button id="pmSave">Salvar <kbd>Ctrl S</kbd></button><div class="mh">Abrir</div><div id="projList"></div><div class="msep"></div><button id="pmExport">Exportar arquivo do projeto (.json)</button><button id="pmImport">Importar arquivo…</button><div class="msep"></div><div class="mh">Vídeo</div><div class="fmt" id="fmtSeg"><button data-f="h" aria-pressed="true">16:9</button><button data-f="v" aria-pressed="false">9:16 TikTok</button><button data-f="s" aria-pressed="false">1:1</button></div><button id="pmVideo">Gravar vídeo da história (.webm)</button><div class="msep"></div><button id="pmShare">Compartilhar</button><button id="pmPng">Imagem do mapa em alta resolução (.png)</button><button id="pmPsd">Arquivo editável com camadas (.psd)</button></div>
   <input type="file" id="fileIn" accept=".json,application/json" hidden>
   <div class="tabs" role="tablist" aria-label="Modo"><button id="mExp" aria-pressed="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s6.5-5.6 6.5-11a6.5 6.5 0 0 0-13 0c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="9.5" r="2.3"/></svg>Explorar</button><button id="mPres" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.8"/><path d="M12 16v4M8.5 20h7M8 12l3-3 2 2 3-3"/></svg>Aula</button><button id="mStory" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 9h17M7.5 5l-1 4M12 5l-1 4M16.5 5l-1 4"/></svg>História</button></div>
   <div class="seg vseg" role="group" aria-label="Visão"><button id="vG" aria-pressed="true">Globo</button><button id="vF" aria-pressed="false">Plano</button></div>
   <button class="btn aib" id="aiBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span>Assistente</span></button>
   <div class="search" id="search"><label><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q" type="search" placeholder="Buscar país ou estado" autocomplete="off" aria-label="Buscar"><kbd>Ctrl K</kbd></label><div class="res" id="res"></div></div>
+  <select id="langSel" class="langsel" aria-label="Idioma" data-notr><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option></select>
+  <button class="btn ghost" id="shareBtn"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.9l7.6-3.8M8.2 13.1l7.6 3.8"/></svg><span>Compartilhar</span></button>
   <button class="ib" id="tHelp" data-tip="Como usar" aria-label="Como usar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.5"/><circle cx="12" cy="16.8" r=".5" fill="currentColor"/></svg></button>
   <button class="ib hide-m" id="tReset" data-tip="Restaurar mapa original" aria-label="Restaurar mapa original"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg></button>
   <button class="ib sheetbtn" id="tSheet" aria-label="Painel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
@@ -441,6 +473,8 @@ body.pres .ecoleg{left:24px;top:auto;bottom:80px}
       <label class="tg">Portos principais<input type="checkbox" id="tgPorts"></label>
       <label class="tg">Estreitos e canais<input type="checkbox" id="tgChoke"></label>
       <label class="tg">Conflitos atuais<input type="checkbox" id="tgConf"></label>
+      <label class="tg">Bases militares<input type="checkbox" id="tgBases"></label>
+      <div class="bleg" id="basesLeg" hidden></div>
       <div class="row"><small>Economia</small><select id="ecoSel" class="txt"><option value="">Desligado</option><option value="gdp">PIB</option><option value="pc">PIB per capita</option><option value="pop">População</option></select></div>
     </div>
     <div id="confList" class="cfl" hidden></div>
@@ -528,6 +562,21 @@ body.pres .ecoleg{left:24px;top:auto;bottom:80px}
 <input id="annTxt" class="anntxt" hidden placeholder="Texto…">
 <div class="ecoleg" id="ecoLeg" hidden></div>
 <div class="attr" id="attr" hidden></div>
+<div class="welcome" id="welcome"><div class="wb">
+  <div class="wlogo"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.6 3 15.4 0 18M12 3c-3 2.6-3 15.4 0 18"/></svg><b>Atlas Vivo</b></div>
+  <h1>Mapas geopolíticos animados, grátis, no navegador</h1>
+  <p>Conte guerras, alianças e crises no globo: blocos como OTAN e BRICS, conflitos atuais ao vivo, mísseis, aulas prontas e vídeo para redes sociais.</p>
+  <div class="wbt"><button class="btn pri" id="wGo">Explorar o mapa</button><button class="btn" id="wDeck">Ver uma aula pronta</button><button class="btn ghost" id="wTour">Fazer o tour</button></div>
+  <div class="wlang"><small>Sem cadastro, sem custo.</small><span><button data-l="pt">Português</button><button data-l="en">English</button><button data-l="es">Español</button></span></div>
+</div></div>
+<div class="hm" id="shDlg"><div class="hmb"><div class="hmh"><b>Compartilhar este mapa</b><button class="x" id="shX" aria-label="Fechar">×</button></div>
+  <p class="help">Quem abrir o link vê exatamente este mapa (e as cenas da aula, se houver) e pode editar uma cópia.</p>
+  <div class="shr"><input id="shUrl" class="txt" readonly data-notr><button class="btn pri" id="shCopy">Copiar link</button></div>
+  <p class="help" id="shWarn" hidden>Link longo: funciona, mas algumas redes cortam. Para projetos grandes, prefira exportar o arquivo .json.</p>
+  <p class="help" style="margin-top:12px"><b>Incorporar em um site ou blog</b></p>
+  <div class="shr"><input id="shEmb" class="txt" readonly data-notr><button class="btn" id="shCopyE">Copiar código para incorporar</button></div>
+</div></div>
+<a class="embbadge" id="embOpen" href="#" onclick="return false">Abrir no Atlas Vivo ↗</a>
 <div class="tour" id="tour"><div class="tsp" id="tourSp"></div><div class="tcard" id="tourCard"><small id="tourN"></small><b id="tourT"></b><p id="tourB"></p><div class="tbt"><button class="mini" id="tourX">Pular</button><span></span><button class="mini" id="tourPrev">Voltar</button><button class="btn pri" id="tourNext">Próximo</button></div></div></div>
 <div class="hm" id="hm"><div class="hmb"><div class="hmh"><b>Momentos históricos</b><button class="x" id="hmX" aria-label="Fechar">×</button></div><p class="help">Aulas prontas, com mapas da época, alianças, setas e legendas. Depois de abrir, dá para editar, apagar ou acrescentar cenas.</p><div class="hml" id="hmList"></div></div></div>
 <div class="hypo" id="hypo">CENÁRIO HIPOTÉTICO</div>
@@ -630,16 +679,16 @@ const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),TH.nig
 composer.addPass(bloom);composer.addPass(new OutputPass());
 
 /* ---------- shared GLSL ---------- */
-const U={uLift:{value:1},uHyp:{value:0},uSat:{value:0},uSatTex:{value:null},uSun:{value:new THREE.Vector3(1,0,0)},uDN:{value:0},uRelief:{value:0},uTopo:{value:null},uNight:{value:null},uGridL:{value:0},uGratS:{value:15},uMorph:{value:0},uTime:{value:0},uState:{value:null},uPaint:{value:null},uLight:{value:new THREE.Vector3(-.55,.6,.85)}};
+const U={uLiftG:{value:1},uHyp:{value:0},uSat:{value:0},uSatTex:{value:null},uSun:{value:new THREE.Vector3(1,0,0)},uDN:{value:0},uRelief:{value:0},uTopo:{value:null},uNight:{value:null},uGridL:{value:0},uGratS:{value:15},uMorph:{value:0},uTime:{value:0},uState:{value:null},uPaint:{value:null},uLight:{value:new THREE.Vector3(-.55,.6,.85)}};
 const COMMON=`
-uniform float uMorph;uniform float uLift;uniform float uTime;uniform sampler2D uState;uniform sampler2D uPaint;uniform vec3 uLight;
+uniform float uMorph;uniform float uLiftG;uniform float uTime;uniform sampler2D uState;uniform sampler2D uPaint;uniform vec3 uLight;
 const float PI=3.14159265;
 vec3 sph(vec2 ll,float r){float c=cos(ll.y);return vec3(c*sin(ll.x),sin(ll.y),c*cos(ll.x))*r;}
 vec3 eqe(vec2 ll,float z){float th=asin(0.8660254*sin(ll.y));float t2=th*th,t6=t2*t2*t2;
  float x=3.4641016*ll.x*cos(th)/(3.0*(9.0*0.003796*t6*t2+7.0*0.000893*t6-3.0*0.081106*t2+1.340264));
  float y=th*(1.340264-0.081106*t2+t6*(0.000893+0.003796*t2));return vec3(x*0.62,y*0.62,z);}
 float mk(vec2 ll){float m=clamp(uMorph*1.6-abs(ll.x)/PI*0.6,0.0,1.0);return m*m*(3.0-2.0*m);}
-vec3 proj(vec2 ll,float r){r=1.0+(r-1.0)*uLift;return mix(sph(ll,r),eqe(ll,r-1.0),mk(ll));}
+vec3 proj(vec2 ll,float r){r=1.0+(r-1.0)*uLiftG;return mix(sph(ll,r),eqe(ll,r-1.0),mk(ll));}
 vec3 nrm(vec2 ll){return normalize(mix(sph(ll,1.0),vec3(0.0,0.0,1.0),mk(ll)));}
 uniform float uHyp;uniform float uSat;uniform sampler2D uSatTex;uniform vec3 uSun;uniform float uDN;uniform float uRelief;uniform sampler2D uTopo;uniform sampler2D uNight;uniform float uGridL;uniform float uGratS;
 vec2 llUV(vec2 ll){return vec2(ll.x/(2.0*PI)+0.5,0.5-ll.y/PI);}
@@ -714,7 +763,7 @@ function eqe(lon,lat){const th=Math.asin(.8660254*Math.sin(lat)),t2=th*th,t6=t2*
  const x=3.4641016*lon*Math.cos(th)/(3*(9*.003796*t6*t2+7*.000893*t6-3*.081106*t2+1.340264));
  const y=th*(1.340264-.081106*t2+t6*(.000893+.003796*t2));return new THREE.Vector3(x*.62,y*.62,0)}
 function mk(lon){let m=Math.min(1,Math.max(0,morph*1.6-Math.abs(lon)/Math.PI*.6));return m*m*(3-2*m)}
-function P(lon,lat,r=1.003){r=1+(r-1)*U.uLift.value;const c=Math.cos(lat),m=mk(lon);const s=new THREE.Vector3(c*Math.sin(lon)*r,Math.sin(lat)*r,c*Math.cos(lon)*r);return m?s.lerp(eqe(lon,lat).setZ(r-1),m):s}
+function P(lon,lat,r=1.003){r=1+(r-1)*U.uLiftG.value;const c=Math.cos(lat),m=mk(lon);const s=new THREE.Vector3(c*Math.sin(lon)*r,Math.sin(lat)*r,c*Math.cos(lon)*r);return m?s.lerp(eqe(lon,lat).setZ(r-1),m):s}
 function Nrm(lon,lat){const c=Math.cos(lat),m=mk(lon);return new THREE.Vector3(c*Math.sin(lon),Math.sin(lat),c*Math.cos(lon)).lerp(new THREE.Vector3(0,0,1),m).normalize()}
 const D2R=Math.PI/180;
 function screenOf(lon,lat){
@@ -804,7 +853,7 @@ Promise.all([fetch('meta.json').then(r=>r.json()),fetchProg('geo.json').then(j=>
   linesMaj=mkLines('majPos','majA','majB',TH.night.maj,TH.night.majA,.0004,.72);linesMaj.renderOrder=3;
 
   READY.then(()=>{buildWater();loadTex()});
-  buildPick(lg);buildLabels();computeDefColors();initStoryData();citiesP.then(()=>{buildCities();demoStory()});
+  buildPick(lg);buildLabels();computeDefColors();initStoryData();citiesP.then(()=>{buildCities();langNames();if(!openShared())demoStory()});
   const narrow=innerWidth/innerHeight<.8;
   const start=new THREE.Vector3().setFromSphericalCoords(narrow?7.2:4.25,(90-24)*D2R,-18*D2R);
   camera.position.copy(start);controls.update();
@@ -1243,7 +1292,7 @@ const TYPES={conq:['Conquista','Um país avança sobre outro'],terr:['Territóri
 const MODED=new Set(['conq','terr','naval','coup','civil','indep','unify']);
 const icon=(t,s=20)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[t]}</svg>`;
 const ob=n=>(n%255)+1;
-let cities=[];const citiesP=fetch('cities.json').then(r=>r.json()).then(a=>{cities=a.map((r,i)=>({i,n:r[0],a3:r[1],pop:r[3],cap:r[4],lon:r[5]*D2R,lat:r[6]*D2R,key:norm(r[0])}))}).catch(()=>{});
+let cities=[];const citiesP=fetch('cities.json').then(r=>r.json()).then(a=>{cities=a.map((r,i)=>({i,n:r[0],en:r[2],a3:r[1],pop:r[3],cap:r[4],lon:r[5]*D2R,lat:r[6]*D2R,key:norm(r[0])}))}).catch(()=>{});
 let regArea=null,PRISTINE=null;
 const unit=(lon,lat)=>new THREE.Vector3(Math.cos(lat)*Math.sin(lon),Math.sin(lat),Math.cos(lat)*Math.cos(lon));
 const ll=v=>({lon:Math.atan2(v.x,v.z),lat:Math.asin(Math.max(-1,Math.min(1,v.y)))});
@@ -1866,7 +1915,7 @@ function serialize(){
   const flags={},info={};for(const c of countries){const k=nKey(c.i);if(!k)continue;if(c.fspec||c.fimg)flags[k]=c.fimg?{img:c.fimg}:{spec:c.fspec};if(c.info)info[k]=c.info}
   const base0=STORY.base||PRISTINE,ownDiff=base0.own.some((o,k)=>o!==PRISTINE.own[k]);
   const customs=countries.filter(c=>c.custom).map(c=>({n:c.n,color:c.color}));
-  return{v:1,lay:{rail:railOn,ports:portsOn,conf:confOn,econ:econMode,mt:mapType},hypo:HYPO,choke:chokeOn,scenes:SCN.map(scOut),ann:ANN,customs,owners:ownDiff?base0.own.map(nKey):null,era:ERA,flags,info,legend:LEG.map(l=>({name:l.name,color:l.color,mem:l.mem.map(nKey)})),mood:Sfx.mood,name:projName(),style:theme,paints,events:STORY.ev.map(e=>({type:e.type,year:e.year,dur:e.dur,cap:e.cap,capEnd:e.capEnd,par:e.par,mode:e.mode,atk:nKey(e.atk),tgt:nKey(e.tgt),atk2:nKey(e.atk2),peak:e.peak,fin:e.fin,members:(e.members||[]).map(nKey),trans:e.trans,narr:e.narr,cam:e.cam,d0:e.d0,d1:e.d1,count:e.count,share:e.share,ids:e.ids,city:e.city!=null&&cities[e.city]?cities[e.city].n:null,cityName:e.cityName,name:e.name,color:e.color,outcome:e.outcome}))};
+  return{v:1,lay:{rail:railOn,ports:portsOn,conf:confOn,bases:basesOn,choke:chokeOn,econ:econMode,mt:mapType,style:theme},hypo:HYPO,choke:chokeOn,scenes:SCN.map(scOut),ann:ANN,customs,owners:ownDiff?base0.own.map(nKey):null,era:ERA,flags,info,legend:LEG.map(l=>({name:l.name,color:l.color,mem:l.mem.map(nKey)})),mood:Sfx.mood,name:projName(),style:theme,paints,events:STORY.ev.map(e=>({type:e.type,year:e.year,dur:e.dur,cap:e.cap,capEnd:e.capEnd,par:e.par,mode:e.mode,atk:nKey(e.atk),tgt:nKey(e.tgt),atk2:nKey(e.atk2),peak:e.peak,fin:e.fin,members:(e.members||[]).map(nKey),trans:e.trans,narr:e.narr,cam:e.cam,d0:e.d0,d1:e.d1,count:e.count,share:e.share,ids:e.ids,city:e.city!=null&&cities[e.city]?cities[e.city].n:null,cityName:e.cityName,name:e.name,color:e.color,outcome:e.outcome}))};
 }
 
 function scOut(sc){const S=sc.snap,paints=[],own=[];for(let id=1;id<=N;id++)if(S.pA[id]>.5)paints.push([id,'#'+new THREE.Color(S.rgb[id*3],S.rgb[id*3+1],S.rgb[id*3+2]).convertSRGBToLinear().getHexString()]);
@@ -1884,7 +1933,7 @@ async function deserialize(o){
   if(Array.isArray(o.owners)){o.owners.forEach((k,j)=>{const i=res(k);if(i!=null){regions[j].c=i;stateData[regions[j].id*4+3]=ob(i)}});rebuildOwners();for(const c of countries){if(cRegions[c.i].length&&!c.blank)relabel(c.i);else c.gone=true}setDef(regions.map(r=>r.id));for(const c of countries)if(c.custom&&cRegions[c.i].length)paintIds(cRegions[c.i],c.color,null,true);stateTex.needsUpdate=true}
   ACT.clear();renderBlocs();
   ANN.length=0;for(const a of o.ann||[])ANN.push(a);renderAnnList();setHypo(!!o.hypo);chokeOn=!!o.choke;$('tgChoke').checked=chokeOn;
-  if(o.lay){setRail(!!o.lay.rail);setPorts(!!o.lay.ports);setConf(!!o.lay.conf);if(o.lay.econ)setTimeout(()=>setEcon(o.lay.econ),300)}
+  if(o.lay){if(o.lay.style&&STY[o.lay.style])setStyle(o.lay.style);setRail(!!o.lay.rail);setPorts(!!o.lay.ports);setConf(!!o.lay.conf);setBases(!!o.lay.bases);if(o.lay.choke){chokeOn=true;$('tgChoke').checked=true}if(o.lay.econ)setTimeout(()=>setEcon(o.lay.econ),300)}
   SCN.length=0;for(const q of o.scenes||[]){try{SCN.push(scIn(q,res))}catch(e){}}renderScenes();
   renderNat();
   STORY.base=snap();baseDirty=false;STORY.ev=[];
@@ -1925,7 +1974,7 @@ $('pmExport').onclick=()=>{closeProj();saveFile(slug(projName())+'.json',JSON.st
 $('pmImport').onclick=()=>{closeProj();$('fileIn').click()};
 $('fileIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{await deserialize(JSON.parse(await f.text()));PID=null;toast('Projeto importado')}catch(err){toast('Arquivo inválido')}};
 $('fmtSeg').onclick=e=>{e.stopPropagation();const b=e.target.closest('[data-f]');if(!b)return;recFmt=b.dataset.f;for(const x of $('fmtSeg').children)x.setAttribute('aria-pressed',x===b)};
-$('pmPng').onclick=()=>{closeProj();snapPNG(2)};
+$('pmPng').onclick=()=>{closeProj();snapPNG(2)};$('pmShare').onclick=openShareDlg;
 $('pmPsd').onclick=()=>{closeProj();exportPSD()};
 $('pmVideo').onclick=()=>{closeProj();if(!STORY.ev.length){toast('A história está vazia');return}if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){toast('Este navegador não grava vídeo');return}syncBase();restore(STORY.base);toast('Gravando… a história vai tocar até o fim');setTimeout(()=>playList(STORY.ev,{rec:true}),700)};
 $('pname').addEventListener('input',()=>$('saved').textContent='');
@@ -2340,7 +2389,7 @@ function misCam(o){if(view!=='globe')return;const A=unit(o.a.lon,o.a.lat),B=unit
 function fireAll(delay=0){const now=performance.now();let i=0;const f0=ANN.find(a=>a.k==='missile');if(f0&&!delay&&$('missCam').checked){misCam(f0);delay=900}for(const a of ANN)if(a.k==='missile')a.t0=now+delay+(i++)*350;kick(10)}
 setTimeout(()=>{$('missType').onchange=e=>{missType=e.target.value;setTool('missile')};$('fireAll').onclick=()=>fireAll()});
 let annH='';
-function drawAnn(){misBusy=false;let h=ANN.map(a=>annHTML(a)).join('');if(FX.annDrag&&FX.annDrag.b)h+=annHTML({pv:1,mt:missType,k:FX.annDrag.k,a:FX.annDrag.a,b:FX.annDrag.b,c:annCol,s:annSize,km:Math.round(dist(FX.annDrag.a,FX.annDrag.b)*6371/50)*50});h+=chokeHTML()+portsHTML()+confHTML();if(h!==annH){$('annl').innerHTML=h;annH=h}}
+function drawAnn(){misBusy=false;let h=ANN.map(a=>annHTML(a)).join('');if(FX.annDrag&&FX.annDrag.b)h+=annHTML({pv:1,mt:missType,k:FX.annDrag.k,a:FX.annDrag.a,b:FX.annDrag.b,c:annCol,s:annSize,km:Math.round(dist(FX.annDrag.a,FX.annDrag.b)*6371/50)*50});h+=chokeHTML()+portsHTML()+confHTML()+basesHTML();if(h!==annH){$('annl').innerHTML=h;annH=h}}
 function renderAnnList(){$('annList').innerHTML=ANN.length?ANN.map((a,i)=>`<div class="anr"><i style="background:${a.c}"></i><span>${a.k==='arrow'?'Seta':a.k==='text'?'“'+esc(a.t)+'”':a.k==='ruler'?'Distância · '+fmtKm(dist(a.a,a.b)*6371):a.k==='ring'?'Raio':a.k==='missile'?'Míssil · '+MT[a.mt||'icbm'][1]:'Ícone'}</span>${a.k==='ring'?`<input class="km" type="number" min="10" step="50" data-km="${i}" value="${a.km}"><small>km</small>`:''}<button class="x" data-x="${i}" aria-label="Apagar">×</button></div>`).join(''):'<p class="empty">Nenhuma anotação ainda.</p>'}
 $('annList').oninput=e=>{const k=e.target.dataset.km;if(k!=null){ANN[+k].km=Math.max(1,+e.target.value||1);kick(3)}};
 $('annList').onclick=e=>{const b=e.target.closest('[data-x]');if(b){ANN.splice(+b.dataset.x,1);renderAnnList();kick(5)}};
@@ -2350,7 +2399,7 @@ function annTextAt(x,y,g){const inp=$('annTxt');inp.value='';inp.style.left=x+'p
   inp.onkeydown=e=>{if(e.key==='Enter')done(true);if(e.key==='Escape')done(false)};inp.onblur=()=>done(true)}
 renderAnnList();
 $('tHelp').onclick=()=>tourStart();$('gOk').onclick=()=>{$('guide').hidden=true;try{localStorage.setItem('atlasvivo.guide','1')}catch(e){}};
-try{if(!localStorage.getItem('atlasvivo.tour'))setTimeout(()=>{if(land)tourStart();else setTimeout(tourStart,3000)},2600)}catch(e){}
+
 
 /* ---------- focus: dim everything that is not part of the action ---------- */
 let focusSel=false;const ACT=new Set();
@@ -2411,7 +2460,7 @@ renderBlocs();
 const SCN=[];const PRES={on:false,i:0,pen:false,laser:false,black:false};let thumbReq=null;
 function camState(){return{p:camera.position.toArray(),t:controls.target.toArray(),view:view==='flat'||view==='flat-going'?'flat':'globe'}}
 function legClone(){return LEG.map(l=>({name:l.name,color:l.color,mem:l.mem.slice()}))}
-function capScene(i){const sc={t:i!=null&&SCN[i]?SCN[i].t:'Cena '+(SCN.length+1),s:i!=null&&SCN[i]?SCN[i].s:'',snap:snap(),leg:legClone(),ann:JSON.parse(JSON.stringify(ANN)),blocs:[...ACT],cam:camState(),style:theme,choke:chokeOn,lay:{rail:railOn,ports:portsOn,conf:confOn},thumb:''};
+function capScene(i){const sc={t:i!=null&&SCN[i]?SCN[i].t:'Cena '+(SCN.length+1),s:i!=null&&SCN[i]?SCN[i].s:'',snap:snap(),leg:legClone(),ann:JSON.parse(JSON.stringify(ANN)),blocs:[...ACT],cam:camState(),style:theme,choke:chokeOn,lay:{rail:railOn,ports:portsOn,conf:confOn,bases:basesOn},thumb:''};
   if(i!=null&&SCN[i])SCN[i]=sc;else SCN.push(sc);thumbReq=sc;kick(3);renderScenes();return sc}
 function doThumb(){const sc=thumbReq;thumbReq=null;const c=document.createElement('canvas');c.width=192;c.height=108;const src=renderer.domElement,ar=src.width/src.height,w=src.height*16/9;
   c.getContext('2d').drawImage(src,Math.max(0,(src.width-w)/2),0,Math.min(src.width,w),src.height,0,0,192,108);sc.thumb=c.toDataURL('image/jpeg',.7);renderScenes()}
@@ -2433,12 +2482,12 @@ function applyScene(i,fast){const sc=SCN[i];if(!sc||RUN.on)return;PRES.cur=i;
   const go=()=>{const p=new THREE.Vector3().fromArray(sc.cam.p),t=new THREE.Vector3().fromArray(sc.cam.t);const ang=view==='globe'?camera.position.angleTo(p):0;moveCam(p,t,fast?10:Math.min(2600,1300+ang*700),Math.min(1.2,ang*.5))};
   if(sc.cam.view!==(view==='globe'?'globe':'flat')){setView(sc.cam.view);setTimeout(go,1800)}else go();
   if(PRES.on)showTitle(sc);refocus();renderScenes();kick(60);fireAll(fast?0:1500);
-  if(sc.lay){setRail(!!sc.lay.rail);setPorts(!!sc.lay.ports);setConf(!!sc.lay.conf)}
+  if(sc.lay){setRail(!!sc.lay.rail);setPorts(!!sc.lay.ports);setConf(!!sc.lay.conf);setBases(!!sc.lay.bases)}
   if(!sc.thumb)setTimeout(()=>{if(PRES.cur===i){thumbReq=sc;kick(3)}},2900)}
 function showTitle(sc){const el=$('ptitle');el.classList.remove('on');clearTimeout(el._t);el._t=setTimeout(()=>{$('ptT').textContent=sc.t||'';$('ptS').textContent=sc.s||'';el.classList.toggle('on',!!(sc.t||sc.s));$('pcount').textContent=(PRES.i+1)+' / '+SCN.length},350)}
-function presStart(at=0){if(!SCN.length){toast('Capture pelo menos uma cena (botão + Capturar)');return}
+function presStart(at=0,noFs){if(!SCN.length){toast('Capture pelo menos uma cena (botão + Capturar)');return}
   PRES.on=true;PRES.i=at;document.body.classList.add('pres');closeAI();closeProj();clearSel();setTool('hand');
-  try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+  if(!noFs)try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
   applyScene(PRES.i);presHint()}
 function presEnd(){if(!PRES.on)return;PRES.on=false;document.body.classList.remove('pres');setPen(false);setLaser(false);$('pblack').classList.remove('on');PRES.black=false;$('ptitle').classList.remove('on');try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}refocus()}
 function presGo(d){const n=PRES.i+d;if(n<0||n>=SCN.length){if(n>=SCN.length)toast('Fim da apresentação · Esc para sair');return}PRES.i=n;penClear();applyScene(n)}
@@ -2572,12 +2621,12 @@ async function setEcon(mode){econMode=mode;$('ecoSel').value=mode||'';if(!mode){
   $('ecoLeg').innerHTML=`<b>${({gdp:'PIB',pc:'PIB per capita',pop:'População'})[mode]}</b>`+ECOR.map((c,i)=>`<div><i style="background:${c}"></i>${lb[i]}</div>`).join('')+`<small>Fonte: Natural Earth · dados de 2019</small>`;$('ecoLeg').hidden=false;kick(10)}
 setTimeout(()=>{$('tgRail').onchange=e=>setRail(e.target.checked);$('tgPorts').onchange=e=>setPorts(e.target.checked);$('tgConf').onchange=e=>setConf(e.target.checked);$('ecoSel').onchange=e=>setEcon(e.target.value||null)});
 /* map types */
-const MAPT=[['pol','Político','polit',{}],['phys','Físico e relevo','phys',{water:1}],['hydro','Hídrico','light',{water:1,hydro:1}],['rail','Ferroviário e portos','light',{rail:1,ports:1}],['econ','Econômico','polit',{econ:'pc',ports:1,choke:1}],['mil','Militar','mil',{conf:1,choke:1,rail:1}],['conf','Conflitos atuais','night',{conf:1}],['sat','Satélite','sat',{}]];
+const MAPT0=0;const MAPT=[['pol','Político','polit',{}],['phys','Físico e relevo','phys',{water:1}],['hydro','Hídrico','light',{water:1,hydro:1}],['rail','Ferroviário e portos','light',{rail:1,ports:1}],['econ','Econômico','polit',{econ:'pc',ports:1,choke:1}],['mil','Militar','mil',{conf:1,choke:1,rail:1,bases:1}],['conf','Conflitos atuais','night',{conf:1}],['sat','Satélite','sat',{}]];
 const MAPI={pol:'<path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2z"/><path d="M9 4v14M15 6v14"/>',phys:'<path d="M2.5 19l6-10 4 6 3-4 6 8z"/><path d="M7 11.5l1.5 1.5 1.5-1.5"/>',hydro:'<path d="M3 8c3-2 5 2 8 0s5-2 8 0M3 13c3-2 5 2 8 0s5-2 8 0M3 18c3-2 5 2 8 0s5-2 8 0"/>',rail:'<path d="M7 3l-3 18M17 3l3 18M6 7h12M5.4 12h13.2M4.8 17h14.4"/>',econ:'<path d="M4 20V10M10 20V5M16 20v-8M22 20H2"/>',mil:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>',conf:'<circle cx="12" cy="12" r="8"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/>',sat:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17"/>'};
 let mapType='';let HYDRO=false;
 function applyMapType(id){const m=MAPT.find(x=>x[0]===id);if(!m||RUN.on)return;mapType=id;const o=m[3];
   if(econMode&&!o.econ)setEcon(null);setStyle(m[2]);
-  setRail(!!o.rail);setPorts(!!o.ports);setConf(!!o.conf);chokeOn=!!o.choke;$('tgChoke').checked=chokeOn;
+  setRail(!!o.rail);setPorts(!!o.ports);setConf(!!o.conf);setBases(!!o.bases);chokeOn=!!o.choke;$('tgChoke').checked=chokeOn;
   HYDRO=!!o.hydro;if(o.water||o.hydro){$('tgWater').checked=true;setWater(true)}if(WATER)WATER.rc.value.copy(col(HYDRO?'#1f74d1':(RIVC[m[2]]||'#3d86a6')));
   if(o.econ)setEcon(o.econ);
   for(const b of $('mapTypes').children)b.setAttribute('aria-pressed',b.dataset.mt===id);kick(30)}
@@ -2630,8 +2679,9 @@ async function loadDeck(id){const D=DECKS.find(d=>d.id===id);if(!D||RUN.on)retur
     for(const [n,c,mem] of q.G||[]){const ids=[],ms=[];for(const x of mem){const i=NI(x);if(i!=null){ms.push(i);ids.push(...cRegions[i])}}paintIds(ids,c,null,true);if(n)leg.push({name:n,color:c,mem:ms})}
     for(const [n,c,[a3,names],extra] of q.R||[]){const ids=regionsByA3(a3,names).concat(extra?regionsByName(extra):[]);paintIds(ids,c,null,true);const ci=byA3(a3);leg.push({name:n,color:c,mem:ci!=null?[ci]:[]})}
     const [la,lo,d0]=q.cam,d=1+(d0-1)*1.75,ph=la*D2R,lm=lo*D2R;
-    SCN.push({t:q.t,s:q.s||'',snap:snap(),leg,ann:JSON.parse(JSON.stringify(q.ann||[])),blocs:[],cam:{p:[Math.cos(ph)*Math.sin(lm)*d,Math.sin(ph)*d,Math.cos(ph)*Math.cos(lm)*d],t:[0,0,0],view:'globe'},style:'polit',choke:false,lay:{},thumb:''})}
-  $('pname').value=D.t+' ('+D.y+')';setMode('pres');applyScene(0);toast('Pronto: '+SCN.length+' cenas. Toque Apresentar ou edite à vontade.')}
+    for(const l of leg)l.name=tr(l.name);
+    SCN.push({t:tr(q.t),s:tr(q.s||''),snap:snap(),leg,ann:JSON.parse(JSON.stringify(q.ann||[])).map(a=>(a.t&&(a.t=tr(a.t)),a)),blocs:[],cam:{p:[Math.cos(ph)*Math.sin(lm)*d,Math.sin(ph)*d,Math.cos(ph)*Math.cos(lm)*d],t:[0,0,0],view:'globe'},style:'polit',choke:false,lay:{},thumb:''})}
+  $('pname').value=tr(D.t)+' ('+D.y+')';setMode('pres');applyScene(0);toast('Pronto: '+SCN.length+' cenas. Toque Apresentar ou edite à vontade.')}
 $('hmList').innerHTML=DECKS.map(d=>`<button data-dk="${d.id}"><b>${esc(d.t)}</b><span>${esc(d.y)} · ${d.sc.length} ${d.sc.length>1?'cenas':'cena'}</span></button>`).join('');
 $('hmList').onclick=e=>{const b=e.target.closest('[data-dk]');if(!b)return;if(SCN.length&&!confirm('Isso substitui as cenas atuais. Continuar?'))return;loadDeck(b.dataset.dk)};
 $('hmX').onclick=()=>$('hm').classList.remove('on');$('scHist').onclick=()=>$('hm').classList.add('on');
@@ -2708,6 +2758,85 @@ setTimeout(()=>{$('tgHD').onchange=e=>{hillOn=e.target.checked;tRef=true;kick(5)
 
 function setITab(t){$('insp').dataset.t=t;for(const b of $('itabs').children)b.setAttribute('aria-pressed',b.dataset.it===t);$('insp').scrollTop=0}
 $('itabs').onclick=e=>{const b=e.target.closest('[data-it]');if(b)setITab(b.dataset.it)};
+
+/* ---------- languages: pt / en / es ---------- */
+let LANG='pt',NAMES=null;
+try{LANG=localStorage.getItem('atlasvivo.lang')||(/^pt/i.test(navigator.language)?'pt':/^es/i.test(navigator.language)?'es':'en')}catch(e){}
+if(new URLSearchParams(location.search).get('lang'))LANG=new URLSearchParams(location.search).get('lang');
+if(!['pt','en','es'].includes(LANG))LANG='en';
+function tr(x){if(LANG==='pt'||x==null)return x;const T=window.TR||{},k=String(x),li=LANG==='en'?0:1;
+  if(T[k])return T[k][li];const m=k.match(/^(\s*)(.*?)(\s*)$/);if(m[2]!==k&&T[m[2]])return m[1]+T[m[2]][li]+m[3];
+  if(k.includes(' · ')){const parts=k.split(' · ');if(parts.some(q=>T[q.trim()]))return parts.map(q=>T[q.trim()]?T[q.trim()][li]:q).join(' · ')}
+  let r;if(r=k.match(/^Estilo: (.*)$/))return (LANG==='en'?'Style: ':'Estilo: ')+tr(r[1]);
+  if(r=k.match(/^(\d+) de (\d+)$/))return r[1]+(LANG==='en'?' of ':' de ')+r[2];
+  if(r=k.match(/^(\d+) regiões$/))return r[1]+(LANG==='en'?' regions':' regiones');
+  if(r=k.match(/^(.*) – (\d+ cenas?)$/))return k;
+  if(r=k.match(/^(\d{4}[–-]\d{0,4}) · (\d+) (cenas?)$/))return r[1]+' · '+r[2]+(LANG==='en'?(r[2]==='1'?' scene':' scenes'):(r[2]==='1'?' escena':' escenas'));
+  if(r=k.match(/^Fonte: Wikipédia \(lista de conflitos em curso\) · atualizado há (.+)$/))return (LANG==='en'?'Source: Wikipedia (ongoing armed conflicts) · updated ':'Fuente: Wikipedia (conflictos armados en curso) · actualizado hace ')+r[1]+(LANG==='en'?' ago':'');
+  if(r=k.match(/^Montando “(.*)”…$/))return (LANG==='en'?'Building “':'Montando “')+tr(r[1])+'”…';
+  if(r=k.match(/^Pronto: (\d+) cenas\. (.*)$/))return (LANG==='en'?'Ready: '+r[1]+' scenes. Press Present or edit freely.':'Listo: '+r[1]+' escenas. Pulsa Presentar o edita a tu gusto.');
+  return x}
+const TRA=['title','placeholder','aria-label','data-tip'];let trBusy=false;
+function trNode(n){if(n.nodeType===3){const v=n.nodeValue;if(!v||!/[A-Za-zÀ-ú]{2}/.test(v))return;const p=n.parentElement;if(!p||p.closest('svg,script,style,.lb,.ct,#labels,[data-notr]'))return;
+    if(n.__o===undefined||(n.__t!==v)){n.__o=v}const t=LANG==='pt'?n.__o:tr(n.__o);n.__t=t;if(v!==t)n.nodeValue=t;return}
+  if(n.nodeType!==1||n.closest('svg,script,style,.lb,.ct,[data-notr]'))return;
+  for(const a of TRA){if(!n.hasAttribute(a))continue;const v=n.getAttribute(a);n.__oa=n.__oa||{};if(n.__oa[a]===undefined||n.__ta?.[a]!==v)n.__oa[a]=v;const t=LANG==='pt'?n.__oa[a]:tr(n.__oa[a]);n.__ta=n.__ta||{};n.__ta[a]=t;if(v!==t)n.setAttribute(a,t)}
+  const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let q;while(q=w.nextNode()){if(q.nodeType===3)trNode(q);else if(q!==n)for(const a of TRA)if(q.hasAttribute(a))trAttr(q,a)}}
+function trAttr(q,a){if(q.closest('svg,.lb,.ct,[data-notr]'))return;const v=q.getAttribute(a);q.__oa=q.__oa||{};q.__ta=q.__ta||{};if(q.__oa[a]===undefined||q.__ta[a]!==v)q.__oa[a]=v;const t=LANG==='pt'?q.__oa[a]:tr(q.__oa[a]);q.__ta[a]=t;if(v!==t)q.setAttribute(a,t)}
+const trObs=new MutationObserver(ms=>{if(trBusy)return;trBusy=true;try{for(const m of ms){if(m.type==='characterData')trNode(m.target);else if(m.type==='attributes')trAttr(m.target,m.attributeName);else for(const n of m.addedNodes)trNode(n)}}finally{trBusy=false}});
+function applyLang(){document.documentElement.lang=LANG==='pt'?'pt-BR':LANG;trBusy=true;try{trNode(document.body)}finally{trBusy=false}
+  document.title=LANG==='pt'?'Atlas Vivo · Mapas geopolíticos animados, grátis':LANG==='en'?'Atlas Vivo · Animated geopolitical maps, free':'Atlas Vivo · Mapas geopolíticos animados, gratis';
+  const ls=$('langSel');if(ls)ls.value=LANG;langNames();{const pn=$('pname'),DN=['História sem título','Untitled story','Historia sin título'];if(pn&&DN.includes(pn.value))pn.value=LANG==='pt'?DN[0]:LANG==='en'?DN[1]:DN[2]}kick&&kick(10)}
+async function langNames(){if(LANG!=='pt'&&!NAMES){try{NAMES=await fetch('names.json').then(r=>r.json());NAMES.USA=['United States','Estados Unidos']}catch(e){NAMES={}}}
+  if(!countries)return;const li=LANG==='en'?0:1;
+  for(const c of countries){if(c.npt===undefined)c.npt=c.n;if(c.n!==c.npt&&c.n!==c._ln)continue;const nn=LANG==='pt'||!c.a3||c.gen||!NAMES?.[c.a3]?c.npt:NAMES[c.a3][li];c.n=nn;c._ln=nn;if(c.el)c.el.textContent=nn}
+  for(const c of cities||[]){if(c.npt===undefined)c.npt=c.n;c.n=LANG==='pt'?c.npt:(c.en||c.npt);if(c.el){const sp=c.el.querySelector('span');if(sp)sp.textContent=c.n}}}
+function setLang(l){LANG=l;try{localStorage.setItem('atlasvivo.lang',l)}catch(e){}applyLang()}
+trObs.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:TRA});
+setTimeout(()=>{$('langSel').onchange=e=>setLang(e.target.value);applyLang()});
+
+/* ---------- share links (no server: the map travels inside the link) ---------- */
+const b64u={enc:b=>{let s='';const u=new Uint8Array(b);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
+  dec:s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}};
+async function zip(str){const cs=new CompressionStream('deflate-raw'),w=cs.writable.getWriter();w.write(new TextEncoder().encode(str));w.close();return new Response(cs.readable).arrayBuffer()}
+async function unzip(u8){const ds=new DecompressionStream('deflate-raw'),w=ds.writable.getWriter();w.write(u8);w.close();return new Response(ds.readable).text()}
+async function shareURL(){const o=serialize();o.name=$('pname').value;o.lang=LANG;for(const sc of o.scenes||[])sc.thumb='';const z=await zip(JSON.stringify(o));return location.origin+location.pathname+'#m='+b64u.enc(z)}
+async function openShareDlg(){closeProj();let u='';try{u=await shareURL()}catch(e){toast('Não consegui gerar o arquivo');return}
+  $('shUrl').value=u;$('shEmb').value=`<iframe src="${u.replace('#','?embed=1#')}" width="960" height="560" style="border:0;border-radius:12px" allow="fullscreen" loading="lazy" title="Atlas Vivo"></iframe>`;
+  $('shWarn').hidden=u.length<7000;$('shDlg').classList.add('on')}
+async function copyTxt(t,msg){try{await navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}toast(msg)}
+$('shCopy').onclick=()=>copyTxt($('shUrl').value,'Link copiado');$('shCopyE').onclick=()=>copyTxt($('shEmb').value,'Código copiado');$('shX').onclick=()=>$('shDlg').classList.remove('on');
+$('shareBtn').onclick=openShareDlg;
+const EMBED=new URLSearchParams(location.search).get('embed')==='1';if(EMBED)document.body.classList.add('embed');
+function openShared(){const m=location.hash.match(/^#m=([A-Za-z0-9_-]+)/);if(!m)return false;toast('Abrindo mapa compartilhado…');
+  unzip(b64u.dec(m[1])).then(t=>JSON.parse(t)).then(async o=>{if(o.lang&&!localStorage.getItem('atlasvivo.lang')&&LANG!==o.lang){}
+    await deserialize(o);try{localStorage.setItem('atlasvivo.tour','1')}catch(e){}$('welcome').classList.remove('on');
+    if(SCN.length){setMode('pres');applyScene(0,true);if(EMBED)presStart(0,true)}else setMode('explore');toast('Mapa compartilhado aberto')})
+  .catch(()=>{toast('Não consegui abrir o link');demoStory()});return true}
+$('embOpen').onclick=()=>window.open(location.href.replace('embed=1','').replace('?#','#'),'_blank');
+
+/* welcome */
+try{if(!localStorage.getItem('atlasvivo.tour')&&!location.hash.startsWith('#m=')&&!EMBED)$('welcome').classList.add('on')}catch(e){}
+$('wGo').onclick=()=>{$('welcome').classList.remove('on');try{localStorage.setItem('atlasvivo.tour','1')}catch(e){}};
+$('wTour').onclick=()=>{$('welcome').classList.remove('on');tourStart()};
+$('wDeck').onclick=()=>{$('welcome').classList.remove('on');try{localStorage.setItem('atlasvivo.tour','1')}catch(e){}const go=()=>land?loadDeck('ww2'):setTimeout(go,400);go()};
+for(const b of $('welcome').querySelectorAll('[data-l]'))b.onclick=()=>setLang(b.dataset.l);
+
+/* ---------- major military bases (approximate positions, open sources) ---------- */
+const BOP={USA:['#2f6fd6','EUA'],RUS:['#c0392b','Rússia'],CHN:['#e0662f','China'],GBR:['#1d3f73','Reino Unido'],FRA:['#5a4fcf','França']};
+const BASES=[['Ramstein','USA',49.44,7.6],['Incirlik','USA',37.0,35.43],['Rota','USA',36.64,-6.35],['Aviano','USA',46.03,12.6],['Al Udeid','USA',25.12,51.31],['5ª Frota (Bahrein)','USA',26.2,50.6],['Camp Lemonnier','USA',11.55,43.15],['Diego Garcia','USA',-7.32,72.42],['Kadena','USA',26.35,127.77],['Yokosuka','USA',35.28,139.67],['Camp Humphreys','USA',36.96,127.03],['Andersen (Guam)','USA',13.58,144.93],['Pearl Harbor','USA',21.35,-157.95],['Pituffik (Thule)','USA',76.53,-68.7],['Guantánamo','USA',19.9,-75.1],['Souda Bay','USA',35.53,24.15],['Camp Bondsteel','USA',42.37,21.25],
+ ['Sebastopol (Frota do Mar Negro)','RUS',44.6,33.53],['Kaliningrado (Baltiysk)','RUS',54.65,19.9],['Severomorsk (Frota do Norte)','RUS',69.07,33.42],['Vladivostok (Frota do Pacífico)','RUS',43.1,131.9],['Tartus (situação incerta)','RUS',34.9,35.87],['Hmeimim (situação incerta)','RUS',35.41,35.95],['201ª Base (Tajiquistão)','RUS',38.56,68.77],['102ª Base (Gyumri)','RUS',40.79,43.85],['Kant','RUS',42.85,74.85],
+ ['Djibuti','CHN',11.59,43.06],['Ream (Camboja)','CHN',10.5,103.62],['Yulin (Hainan)','CHN',18.22,109.55],['Recife Fiery Cross','CHN',9.55,112.89],['Recife Mischief','CHN',9.9,115.53],['Recife Subi','CHN',10.92,114.08],
+ ['Akrotiri','GBR',34.59,32.99],['Mount Pleasant (Malvinas)','GBR',-51.82,-58.45],['Gibraltar','GBR',36.14,-5.35],
+ ['Djibuti','FRA',11.53,43.12],['Abu Dhabi','FRA',24.52,54.4]];
+let basesOn=false;
+function basesHTML(){if(!basesOn)return'';const d=camera.position.distanceTo(controls.target),z=view==='flat'?(d-.3)/2.4:(d-1)/2.2,lab=z<.5;let h='';const pl=[];
+  for(const [n,o,la,lo] of BASES){const s=screenOf(lo*D2R,la*D2R);if(!s.ok||s.face<.1||s.x<-20||s.y<-20||s.x>innerWidth+20||s.y>innerHeight+20)continue;const c=BOP[o][0];
+    h+=`<g transform="translate(${s.x.toFixed(1)},${s.y.toFixed(1)})"><rect x="-7" y="-7" width="14" height="14" rx="3" fill="${c}" stroke="#fff" stroke-width="1.5"/><path d="M0-4.2l1.2 2.6 2.8.3-2.1 1.9.6 2.8L0 2.2l-2.5 1.4.6-2.8-2.1-1.9 2.8-.3z" fill="#fff"/>`;
+    if(lab){const w=n.length*6+10,b=[s.x+10,s.y-7,s.x+10+w,s.y+7];if(!pl.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1])){pl.push(b);h+=`<text x="11" y="4" font-family="Inter,sans-serif" font-weight="600" font-size="11" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">${esc(n)}</text>`}}
+    h+=`<title>${esc(n)} · ${esc(tr(BOP[o][1]))}</title></g>`}return h}
+function setBases(on){basesOn=on;$('tgBases').checked=on;$('basesLeg').hidden=!on;kick(5)}
+setTimeout(()=>{$('tgBases').onchange=e=>setBases(e.target.checked);$('basesLeg').innerHTML=Object.values(BOP).map(([c,n])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')+'<small>Bases: posições aproximadas, fontes abertas.</small>'});
 /* ---------- map styles ---------- */
 let themeAnim=null;
 const THUMB={phys:['#1d4f7a','#5f9cc6','#6f8a45','#a88a5a'],sat:['#06213a','#0d3a5e','#5a6b3a','#8a7a52'],mil:['#17211b','#22322a','#4b5236','#5a6040'],night:['#04121b','#0e3b4d','#2c3a40','#2c3a40'],polit:['#5f9cc4','#a8d2ea','#f2d8a7','#c9dfb0'],light:['#9ccfe3','#b7dcea','#f2efe9','#f2efe9'],parch:['#a9b9ae','#cfd2bb','#f1e3c0','#e6d3a8']};
@@ -2745,7 +2874,7 @@ renderer.setAnimationLoop(()=>{
   const d=camera.position.distanceTo(controls.target);
   if(view!=='flat'){controls.rotateSpeed=Math.max(.0004,Math.min(.75,(d-1)*.38));controls.zoomSpeed=Math.max(1e-4,Math.log((1+(d-1)*.955)/d)/Math.log(.95));controls.autoRotateSpeed=.35*Math.min(1,(d-1)/1.5)}else{controls.panSpeed=1;controls.zoomSpeed=.9}
   {const alt=view==='flat'?d:d-1,nr=Math.max(2e-5,Math.min(.02,alt*.25)),lf=Math.max(.004,Math.min(1,alt/(view==='flat'?.5:.2)));
-   if(Math.abs(camera.near-nr)>nr*.05){camera.near=nr;camera.far=Math.max(12,d*4);camera.updateProjectionMatrix()}if(Math.abs(U.uLift.value-lf)>lf*.02)U.uLift.value=lf}
+   if(Math.abs(camera.near-nr)>nr*.05){camera.near=nr;camera.far=Math.max(12,d*4);camera.updateProjectionMatrix()}if(Math.abs(U.uLiftG.value-lf)>lf*.02)U.uLiftG.value=lf}
   const moved=controls.update();
   if(landU){const ct=confOn?1:0,cd=ct-landU.uConf.value;if(Math.abs(cd)>.002){landU.uConf.value+=cd*.08;dirtyF=Math.max(dirtyF,2)}else landU.uConf.value=ct}
   if(landU){const fd=FOCUS.t-landU.uFocK.value;if(Math.abs(fd)>.002){landU.uFocK.value+=fd*.07;dirtyF=Math.max(dirtyF,2)}else landU.uFocK.value=FOCUS.t}
